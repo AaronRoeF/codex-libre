@@ -1,0 +1,185 @@
+# Codex Libre build log
+
+Written as the build happens, failures included. Newest entry last.
+
+The rule for this log: a number appears only if a command produced it on
+the day of the entry. Anything read from someone else's page is marked as
+read, not measured.
+
+---
+
+## Entry 1, 2026-12-16: Can an official topo map become an e-reader page?
+
+**Why this first.** Everything else in an offline field library already
+exists in other people's projects: the manuals, the encyclopedia
+archives, the reading app. The piece nobody had done was a topographic
+map that reads on a 16-grey screen. If that failed, the project was a
+book collection.
+
+**Input.** One US Geological Survey (USGS) US Topo sheet: Boulder,
+Colorado. A 47.2 MB PDF from the USGS download service. Public domain.
+
+**Attempt 1: render the PDF as it comes. Failed.**
+The sheet carries an aerial photograph under the line work. In 16 greys
+the photo turns the page into grey mush. Contours and labels are
+unreadable.
+
+**Attempt 2: switch the photo layer off. Failed, twice.**
+The PDF has named layers, and the photo is one of them. Turning it off
+through the layer settings changed nothing in the render. Turning it off
+by layer id changed nothing either. Both outputs were identical to
+attempt 1.
+
+**Attempt 3: delete the photo instead of hiding it. Worked.**
+The page holds 170 large images. Those are the photo tiles. Deleting them
+and rendering what's left gives a clean line map: contours, elevation
+labels, roads, trails, woodland tint.
+
+**Measured on this one sheet**
+
+| Render | Pixels | File size (16-grey PNG) |
+|---|---|---|
+| Full detail (300 dots per inch) | 7200 × 8700 | 5.1 MB |
+| Reduced detail (200 dots per inch) | 4800 × 5800 | 2.8 MB |
+
+One sheet at full detail is about 40 screens of a 6-inch reader.
+
+**Not solved**
+- Contour lines come out light grey. They need a contrast adjustment
+  before anyone judges them on a real screen.
+- Nobody has looked at this on e-ink yet. A laptop screen is not the
+  test.
+- Whether a reading app can pan a 7200 × 8700 image on a small device is
+  untested.
+
+**Files.** The script is
+[`tools/topo-test/render_topo_test.py`](tools/topo-test/render_topo_test.py).
+One reader-sized crop is
+[`docs/img/topo-sample-boulder.png`](docs/img/topo-sample-boulder.png).
+
+---
+
+## Entry 2, 2026-12-16: The region is bigger than the plan
+
+**The region.** The western United States, Baja California, and north
+through western Canada to Alaska.
+
+**What the official sheets cost.** Counted from the USGS index of every
+current US Topo sheet (65,240 rows). Sizes come from the same index. Page
+sizes are projected from the single sheet in entry 1.
+
+| Area | Sheets | Raw download | As pages, full detail | As pages, reduced |
+|---|---|---|---|---|
+| California, Oregon, Washington | 6,079 | 241 GB | 31 GB | 17 GB |
+| 11 western states | 21,267 | 801 GB | 108 GB | 60 GB |
+| Alaska | 11,177 | 280 GB | 57 GB | 31 GB |
+
+The 11 states are Washington, Oregon, California, Nevada, Idaho, Montana,
+Wyoming, Utah, Colorado, Arizona and New Mexico. The page sizes are an
+estimate from one mountainous sheet. They aren't a measurement of the
+set.
+
+**What broke.** Three things at once.
+1. The western states plus Alaska come to 165 GB of pages at full detail,
+   and building them means pulling 1,081 GB of PDFs through a laptop
+   first.
+2. USGS sheets stop at the border. Canada and Baja need other sources.
+3. An earlier figure in this project, "West Coast maps, about 9 GB", was
+   wrong for the whole coast. It came from another project's priority
+   list of 1,729 sheets. All three states are 6,079 sheets.
+
+**What the same region costs as an offline map app's files.** Summed from
+a public mirror's file listing for Organic Maps, dated 2026-12-16.
+
+| Area | Files | Size |
+|---|---|---|
+| California, Oregon, Washington | 18 | 1,648 MiB |
+| Nevada, Idaho, Montana, Wyoming, Utah, Colorado, Arizona, New Mexico | 16 | 1,331 MiB |
+| Alaska | 1 | 178 MiB |
+| British Columbia | 7 | 722 MiB |
+| Yukon | 2 | 43 MiB |
+| Alberta | 3 | 327 MiB |
+| `Mexico_California` | 1 | 58 MiB |
+| **Total** | **48** | **4.2 GiB** |
+
+Not checked: that `Mexico_California` covers both Baja states; that these
+files carry contour lines for Alaska and the Yukon; that the app is
+usable on a grey screen; that it lets you browse with no GPS.
+
+**Consequence.** 4.2 GiB against 165 GB. A map app that draws the map on
+the device covers the whole region, both borders included, in the space
+that fewer than 900 of the 32,444 scanned sheets would take. That only
+works on an e-ink device that runs Android apps. The scanned official
+sheets stay worth having for the places that matter most, and they're the
+only option on a plain reader.
+
+**Decision.** Build for an Android e-ink reader first: the map app for
+the whole region, official sheets as an add-on for chosen places.
+
+---
+
+## Entry 3, 2026-12-17: Looking inside the plant books
+
+**Why.** The borrowed library is thin on foraging, and a research pass
+found ten free plant and mushroom books to add. A book list says nothing
+about whether the pictures survive a 16-grey screen. So each book got
+eight sampled pages or images, viewed in grey.
+
+**What held up**
+- *An Illustrated Flora of the Pacific States*, volume 1 (1923): a line
+  drawing beside nearly every species. Covers Washington, Oregon and
+  California.
+- *Field Guide to Forest Plants of Northern Idaho* (US Forest Service,
+  2004): a full-page line drawing per species, with notes such as
+  "Poisonous" or "Eaten raw or cooked".
+- *The Wild Flowers of California* (1909), *Poisonous Plants of Central
+  Idaho* (1997) and McIlvaine's mushroom book: line drawings.
+
+**What didn't**
+- *Food Plants of the North American Indians* (USDA, 1936) has no
+  pictures at all. It's a list: species, part eaten, region, source.
+  Useful to look things up, useless to identify anything.
+- Atkinson's *Studies of American Fungi* and *Alpine Flora of the
+  Canadian Rocky Mountains* are photographs, many on black backgrounds.
+  Poor candidates for a grey screen.
+- One Forest Service guide couldn't be checked. Its site refused the
+  automated read, and we left the refusal alone.
+
+**Still missing.** Nothing with line drawings and a clear license for
+Baja, the desert Southwest, Alaska or British Columbia.
+
+**The rule this produced.** A plant or mushroom book goes on the list
+only after someone has looked at its pictures in grey.
+
+---
+
+## Entry 4, 2026-12-20: Published before it's finished
+
+**Why now.** The lists are useful without the installer. Somebody else
+may already own the reader, know the missing plant book, or have solved
+the map problem. They can't help with a project they can't find.
+
+**Recounted today, from the sources themselves**
+- [SHTF](https://github.com/XyraSinclair/SHTF): 135 books (100 EPUB,
+  35 PDF) in 11 categories, 590 MB.
+- [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad)'s
+  archive catalog: 62 archives in 6 categories, 86 GB.
+- Kiwix's Wikipedia listing: medical articles 1.0 GB, most-read articles
+  3.2 GB, every article without pictures 49 GB.
+
+**What exists**
+- The checked source lists ([LIBRARY.md](LIBRARY.md)).
+- The kit list ([KIT.md](KIT.md)), from listings and reviews.
+- One map test that works on a laptop screen.
+
+**What doesn't exist yet**
+- The installer. No code fetches, converts or packs anything.
+- Any test on a real e-ink screen. We don't have the reader in hand.
+- The index that ties the shelves together.
+
+**Next tests, in order, once the reader is in hand**
+1. Battery: days in airplane mode with an hour of reading a day.
+2. The map app on a grey screen: legible or not.
+3. Browsing the map with no GPS.
+4. Contour lines north of 60 degrees.
+5. The test map sheet on real e-ink: contrast and panning.
