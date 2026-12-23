@@ -73,11 +73,11 @@ Your computer does the work. The reader only displays.
 ```
 YOUR COMPUTER                        THE READER (airplane mode)
 -------------                        --------------------------
-1. pick a device and a region        maps     -> offline map app
-2. fetch from the public sources     look-up  -> Kiwix (Wikipedia)
-3. convert for a grey screen   copy  manuals  -> KOReader
-4. build the index            ---->  index    -> one search box
-5. pack, with a size report
+1. pick a device and a region        home     -> our home screen
+2. fetch from the public sources     maps     -> offline map app
+3. convert for a grey screen   copy  look-up  -> Kiwix (Wikipedia)
+4. build the index            ---->  manuals  -> KOReader
+5. pack, with a size report          index    -> one search box
 ```
 
 ### The reference build
@@ -91,7 +91,10 @@ YOUR COMPUTER                        THE READER (airplane mode)
   [Kiwix](https://kiwix.org/) for the encyclopedia archives, and
   [KOReader](https://koreader.rocks/) for books.
 - **What this project adds:** the installer, the region picker, one
-  searchable index across all of it, and map conversion for grey screens.
+  index across all of it, map conversion for grey screens, and a small
+  home screen of our own. The home screen shows the subject tree and a
+  search box, then opens the right app at the right page, book or place.
+  It does no reading itself.
 
 We haven't run these apps on the reference device yet. The first device
 tests are listed in the [build log](BUILD-LOG.md).

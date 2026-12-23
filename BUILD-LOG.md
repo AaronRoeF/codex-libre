@@ -301,3 +301,43 @@ same as a book we don't have.
   and read cleanly. One is photographs of rope, still clear. One is
   engravings scanned on a grey page, fine but softer.
 - The one to carry is Verrill's *Knots, Splices and Rope Work*.
+
+---
+
+## Entry 8, 2026-12-23: One front door
+
+**The question.** Three apps do the reading. How do you get from the
+home screen to "purify water" without hunting through all three?
+
+**What we did.** Built a clickable mock of three answers and counted
+presses in each, from the home screen to the page.
+
+| Task | No new app | A small home screen of ours | One full app |
+|---|---|---|---|
+| Purify water | 5 | 3 | 2 |
+| Apply a tourniquet | 5 | 3 | 2 |
+| Home map | 3 | 2 | 1 |
+
+**Decision: the small home screen.** It shows the subject tree and one
+search box, and hands off to the app that does the reading. The full app
+is fastest in the mock and would take months, rebuilding what three
+projects already maintain. That breaks our third rule.
+
+**What makes it possible.** Each app has to accept an "open this"
+request from another app. Read today in each app's own manifest file:
+- Kiwix accepts archive files and has a link type of its own for pages.
+- Organic Maps accepts place links.
+- KOReader accepts book and image files.
+
+**What we don't know**
+- The exact form of a link to one page inside a Kiwix archive.
+- Whether the reference reader lets another app be its home screen.
+  Reviews say people do it. We haven't.
+- KOReader opens a book where you left it. We can't send it to a page.
+
+**The fallback is built in.** The same index is also an archive Kiwix
+opens by itself. If our home screen is missing or a hand-off fails, the
+card still works, in more presses.
+
+**No code yet.** The mock is a sketch on a laptop screen. The reader
+tests come first.

@@ -10,3 +10,6 @@
 ## [2026-12-23] — v0.2.2 — Abrams volumes 2 to 4 added to the Forage shelf. New Knots and rope shelf with five books, pictures checked in grey. Build log entry 7.
 - Source commit: b38caa7
 
+## [2026-12-23] — v0.2.3 — Interface decided: a small home screen of our own that hands off to the three reading apps. Build log entry 8.
+- Source commit: 095f0c0
+
