@@ -7,3 +7,6 @@
 ## [2026-12-23] — v0.2.1 — Forage shelf: five Forest Service plant guides for Alaska and the Southwest, each checked in grey. Build log entry 6.
 - Source commit: 3172df8
 
+## [2026-12-23] — v0.2.2 — Abrams volumes 2 to 4 added to the Forage shelf. New Knots and rope shelf with five books, pictures checked in grey. Build log entry 7.
+- Source commit: b38caa7
+

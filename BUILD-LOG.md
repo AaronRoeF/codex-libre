@@ -278,3 +278,26 @@ the automated read. We left them alone.
 **What this doesn't fix.** These five tell you what a plant is. They
 don't tell you whether to eat it. The safety note in the library
 stands.
+
+---
+
+## Entry 7, 2026-12-23: The flora goes in after all, and the knots we already had
+
+**Reversed the same day.** Entry 6 left volumes 2 to 4 of the Pacific
+States flora off the list. They go in. Their drawings are as good as
+volume 1's: we looked at two pages of each in grey. The index links to
+the libraries' scans and quotes each library's rights line, and it says
+plainly what we haven't confirmed. They are links, not copies.
+
+**Knots.** We went looking for a knot book with drawings and found three
+already in the base set. They sit in the Survival category, and nothing
+in our index said so. That's the lesson: a book nobody can find is the
+same as a book we don't have.
+- Now there is a Knots and rope shelf in [LIBRARY.md](LIBRARY.md#knots-and-rope)
+  with five books: the three we had, plus two more from Project
+  Gutenberg.
+- All five show "Public domain in the USA" on their catalog pages. We
+  looked at two pictures from each in grey. Three are line engravings
+  and read cleanly. One is photographs of rope, still clear. One is
+  engravings scanned on a grey page, fine but softer.
+- The one to carry is Verrill's *Knots, Splices and Rope Work*.

@@ -93,6 +93,24 @@ build will skip them.
 
 ---
 
+## Knots and rope
+
+Checked 2026-12-23. The first three already come with the manuals above,
+in the Survival category. The last two are our additions. We looked at
+two pictures from each in grey.
+
+| Title | Where | Size | Rights as stated | Pictures we saw | In 16 greys |
+|---|---|---|---|---|---|
+| *Knots, Splices and Rope Work*, Verrill, 1917 | [PG 13510](https://www.gutenberg.org/ebooks/13510) | 1.9 MB | public domain in the USA | 149 pictures. A captioned engraving for each knot | Excellent |
+| *Knots, Bends, Splices*, Jutsum | [PG 30983](https://www.gutenberg.org/ebooks/30983) | 2.3 MB | public domain in the USA | 111 pictures. Engravings, several steps to a plate, scanned on a grey page | Good |
+| *The Use of Ropes and Tackle*, Dana and Pearl | [PG 56585](https://www.gutenberg.org/ebooks/56585) | 0.1 MB | public domain in the USA | 58 pictures. Photographs of real rope on a plain ground, hitches for a pack load among them | Good |
+| *Knotting and Splicing Ropes and Cordage*, edited by Hasluck, 1907 | [PG 70874](https://www.gutenberg.org/ebooks/70874) | 2.1 MB | public domain in the USA | 203 pictures. Bold black line engravings, lettered to match the text | Excellent |
+| *Knots: A Study of Marlinespike Seamanship*, Aldridge, 1918 | [PG 78376](https://www.gutenberg.org/ebooks/78376) | 6.4 MB | public domain in the USA | 145 pictures. Line drawings that show a knot step by step | Excellent |
+
+If you carry one, carry Verrill. It's already in the base set.
+
+---
+
 ## Hunt
 
 Our additions. Checked 2026-12-16 and 2026-12-17.
@@ -131,29 +149,33 @@ and judged them in grey. Line drawings hold up. Photographs mostly don't.
 | *Studies of American Fungi*, Atkinson | [PG 26492](https://www.gutenberg.org/ebooks/26492) | 42.3 MB | public domain in the USA | photographs, most on black backgrounds | Poor |
 | *Alpine Flora of the Canadian Rocky Mountains*, Brown, 1907 | [PG 76618](https://www.gutenberg.org/ebooks/76618) | 10.8 MB | public domain in the USA | photographs and halftone plates, some on black | Poor |
 
-### Added 2026-12-23: Alaska and the Southwest
+### Added 2026-12-23: Alaska, the Southwest, and the rest of the Pacific States flora
 
-Five more, all from the US Forest Service. For these we read each catalog
-record and looked at two pages of each book in grey.
+Eight more: five from the US Forest Service, and volumes 2 to 4 of the
+flora whose first volume leads this shelf. For these we read each
+catalog record and looked at two pages of each book in grey.
 
 | Title | Where | Size | Rights as stated | Pictures we saw | In 16 greys |
 |---|---|---|---|---|---|
+| *An Illustrated Flora of the Pacific States*, volume 2, Abrams, 1944 | [IA](https://archive.org/details/illustratedflora02abra) | 65.2 MB, 660 pages | "No known copyright restrictions as determined by scanning institution". The book prints "Copyright 1944" | a full page of numbered line drawings, about nine plants to a page, between pages of keys and text | Excellent |
+| *An Illustrated Flora of the Pacific States*, volume 3, Abrams, 1951 | [IA](https://archive.org/details/illustratedflora03abra) | 87.3 MB, 888 pages | "No known copyright restrictions as determined by scanning institution". The book prints "Copyright 1951" | the same: full pages of numbered line drawings between pages of text | Excellent |
+| *An Illustrated Flora of the Pacific States*, volume 4, Abrams and Ferris, 1960 | [IA](https://archive.org/details/mobot31753002246467) | 80.0 MB, 741 pages | "Permission to digitize granted by rights holder". The book prints "© 1960" | the same line drawings, set among the text | Excellent |
 | *Vascular Plant Identification Guide: Chugach National Forest* (Alaska), DeVelice, USDA Forest Service, 2001 | [IA](https://archive.org/details/CAT11107263) | 11.3 MB, 200 pages | "The contributing institution believes that this item is not in copyright"; federal work | a clean line drawing beside each species, with key characters and habitat. Monkshood is marked "Poisonous" | Excellent |
 | *Common Plants of the Hemlock-Spruce Forests of Alaska*, Robuck, USDA Forest Service, 1977 | [IA](https://archive.org/details/CAT78696169) | 4.6 MB, 146 pages | "The contributing institution believes that this item is not in copyright"; federal work | a full-page pen drawing per plant, with a short description below | Excellent |
 | *Range Plant Handbook* (the whole West, desert range included), USDA Forest Service, 1937 | [IA](https://archive.org/details/CAT10506487) | 84.0 MB, 854 pages | "The contributing institution believes that this item is not in copyright"; federal work | a full-page labeled line drawing per plant: flowers, leaves, stems, seeds and roots | Excellent |
 | *Pocket Guide to Alaska Trees*, Taylor, USDA Forest Service, 1929 | [IA](https://archive.org/details/pocketguidetoala55tayl) | 3.8 MB, 54 pages | "The contributing institution believes that this item is not in copyright"; federal work | boxed pen drawings of twigs, cones, leaves and flowers. Trees only | Good |
 | *Southwestern Trees: A Guide to the Native Species of New Mexico and Arizona*, USDA Agriculture Handbook 9, 1950 | [IA](https://archive.org/details/SouthwesternTrees) | 8.5 MB, 113 pages | public-domain mark; federal work | small line drawings of leaves and pods in a strip at the top of some pages. Other pages are text. Trees and large shrubs only | Good |
 
-None of the five is a book about what to eat. They tell you what a plant
-is. Pair them with *Useful Wild Plants* and *Food Plants of the North
+None of these eight is a book about what to eat. They tell you what a
+plant is. Pair them with *Useful Wild Plants* and *Food Plants of the North
 American Indians* above.
 
-**Left off the list for now.** Volumes 2 to 4 of *An Illustrated Flora of
-the Pacific States* (1944, 1951, 1960). The records for volumes 2 and 3
-say "No known copyright restrictions as determined by scanning
-institution", but we couldn't confirm that their copyrights were never
-renewed. The record for volume 4 says only "Permission to digitize
-granted by rights holder". If you can settle it,
+**Read the rights line on volumes 2 to 4.** They are newer than volume 1
+and each prints a Stanford copyright line. We link to the libraries'
+scans and quote each library's rights line beside the link. We haven't
+confirmed whether those copyrights were renewed, and volume 4's record
+says only that the rights holder allowed the scan. They are links here,
+not copies. If you can settle the status,
 [tell us](CONTRIBUTING.md).
 
 Not yet checked: *Special Forest Products: Species Information Guide for
