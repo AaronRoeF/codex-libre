@@ -144,7 +144,7 @@ in **[LIBRARY.md](LIBRARY.md)**. The short version:
 | Look up | English Wikipedia: medical articles, the most-read articles, or all of it, without pictures | [Kiwix](https://library.kiwix.org/) | 1.0, 3.2 or 49 GB |
 | Reference | 62 offline archives in 6 categories: medicine, survival, education, repair, agriculture, computing. The video collections are skipped for e-ink | [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad) catalog | up to 86 GB |
 | Hunt | 9 titles: field care of big game ([copied into this repo](library/hunt/field-care-of-harvested-big-game/)), saving meat, tanning, hides and furs | our additions | about 11 MB |
-| Forage | 10 plant and mushroom books, each one checked for pictures that survive a grey screen | our additions | about 310 MB |
+| Forage | 15 plant and mushroom books, each one checked for pictures that survive a grey screen | our additions | about 420 MB |
 | Rebuild | 30 titles: rules of order, the US Constitution, school readers, machine tools, electricity, paper, glass, concrete, printing | our additions | over 330 MB |
 | Maps, whole region | Roads, trails and towns, drawn on the device. Contour lines per the app's description, not yet tested by us | [Organic Maps](https://organicmaps.app/) | 4.2 GiB for the western US, western Canada and Alaska |
 | Maps, official sheets | USGS topographic sheets converted to grey pages, for the places that matter most to you | USGS US Topo | about 5 MB per sheet |

@@ -234,3 +234,47 @@ the contents "may be freely reproduced for educational purposes".
 
 **Still missing.** Plant identification with line drawings for Baja, the
 desert Southwest, Alaska and British Columbia. The search is running.
+
+---
+
+## Entry 6, 2026-12-23: Plant books for Alaska and the Southwest
+
+**The question.** Entry 3 ended with nothing for Baja, the desert
+Southwest, Alaska or British Columbia. Is there anything with line
+drawings and a clear rights line?
+
+**What we did.** Searched the Internet Archive for government plant
+guides, read the catalog record of each candidate, and looked at two
+pages of each in grey.
+
+**Found: five, all US Forest Service**
+- Alaska: a 2001 identification guide for the Chugach National Forest,
+  a 1977 guide to the plants of the hemlock and spruce forests, and a
+  1929 pocket guide to Alaska trees.
+- The Southwest: a 1950 guide to the trees of New Mexico and Arizona.
+- The whole West: the 1937 *Range Plant Handbook*, 854 pages, with a
+  full-page labeled drawing per plant.
+- All five are line drawings and read cleanly in grey. Together they add
+  about 112 MB. The rows are in [LIBRARY.md](LIBRARY.md#forage).
+
+**Not found**
+- Baja California: nothing. The old floras we found carry no figure
+  captions in their text, so they look like lists without pictures. We
+  didn't page through them.
+- British Columbia: nothing with a license we could use. The Canadian
+  government guides we found are marked as copyrighted.
+- A book on what to eat in Alaska. The one everybody cites, from the
+  University of Alaska's extension service, has no free copy we could
+  find.
+
+**Left off on purpose.** Volumes 2 to 4 of the Pacific States flora,
+whose first volume is our best plant book. They were published in 1944,
+1951 and 1960. We couldn't confirm their copyrights have lapsed, so they
+stay off the list until someone can.
+
+**Refused.** Two library sites and one copyright database turned away
+the automated read. We left them alone.
+
+**What this doesn't fix.** These five tell you what a plant is. They
+don't tell you whether to eat it. The safety note in the library
+stands.

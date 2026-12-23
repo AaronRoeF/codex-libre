@@ -4,3 +4,6 @@
 ## [2026-12-23] — v0.2.0 — License is now CC BY-NC-SA 4.0, still non-commercial. First work copied in: New Mexico State University's field-care guide. Kit list names the Boox Palma 3 and carries confirmed prices. Build log entry 5.
 - Source commit: 029e5c1
 
+## [2026-12-23] — v0.2.1 — Forage shelf: five Forest Service plant guides for Alaska and the Southwest, each checked in grey. Build log entry 6.
+- Source commit: 3172df8
+

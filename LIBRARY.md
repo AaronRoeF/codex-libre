@@ -131,6 +131,31 @@ and judged them in grey. Line drawings hold up. Photographs mostly don't.
 | *Studies of American Fungi*, Atkinson | [PG 26492](https://www.gutenberg.org/ebooks/26492) | 42.3 MB | public domain in the USA | photographs, most on black backgrounds | Poor |
 | *Alpine Flora of the Canadian Rocky Mountains*, Brown, 1907 | [PG 76618](https://www.gutenberg.org/ebooks/76618) | 10.8 MB | public domain in the USA | photographs and halftone plates, some on black | Poor |
 
+### Added 2026-12-23: Alaska and the Southwest
+
+Five more, all from the US Forest Service. For these we read each catalog
+record and looked at two pages of each book in grey.
+
+| Title | Where | Size | Rights as stated | Pictures we saw | In 16 greys |
+|---|---|---|---|---|---|
+| *Vascular Plant Identification Guide: Chugach National Forest* (Alaska), DeVelice, USDA Forest Service, 2001 | [IA](https://archive.org/details/CAT11107263) | 11.3 MB, 200 pages | "The contributing institution believes that this item is not in copyright"; federal work | a clean line drawing beside each species, with key characters and habitat. Monkshood is marked "Poisonous" | Excellent |
+| *Common Plants of the Hemlock-Spruce Forests of Alaska*, Robuck, USDA Forest Service, 1977 | [IA](https://archive.org/details/CAT78696169) | 4.6 MB, 146 pages | "The contributing institution believes that this item is not in copyright"; federal work | a full-page pen drawing per plant, with a short description below | Excellent |
+| *Range Plant Handbook* (the whole West, desert range included), USDA Forest Service, 1937 | [IA](https://archive.org/details/CAT10506487) | 84.0 MB, 854 pages | "The contributing institution believes that this item is not in copyright"; federal work | a full-page labeled line drawing per plant: flowers, leaves, stems, seeds and roots | Excellent |
+| *Pocket Guide to Alaska Trees*, Taylor, USDA Forest Service, 1929 | [IA](https://archive.org/details/pocketguidetoala55tayl) | 3.8 MB, 54 pages | "The contributing institution believes that this item is not in copyright"; federal work | boxed pen drawings of twigs, cones, leaves and flowers. Trees only | Good |
+| *Southwestern Trees: A Guide to the Native Species of New Mexico and Arizona*, USDA Agriculture Handbook 9, 1950 | [IA](https://archive.org/details/SouthwesternTrees) | 8.5 MB, 113 pages | public-domain mark; federal work | small line drawings of leaves and pods in a strip at the top of some pages. Other pages are text. Trees and large shrubs only | Good |
+
+None of the five is a book about what to eat. They tell you what a plant
+is. Pair them with *Useful Wild Plants* and *Food Plants of the North
+American Indians* above.
+
+**Left off the list for now.** Volumes 2 to 4 of *An Illustrated Flora of
+the Pacific States* (1944, 1951, 1960). The records for volumes 2 and 3
+say "No known copyright restrictions as determined by scanning
+institution", but we couldn't confirm that their copyrights were never
+renewed. The record for volume 4 says only "Permission to digitize
+granted by rights holder". If you can settle it,
+[tell us](CONTRIBUTING.md).
+
 Not yet checked: *Special Forest Products: Species Information Guide for
 the Pacific Northwest* (USDA Forest Service, GTR-PNW-513, 2001). Its site
 refused our automated read and we left it alone. If you can open it in a
@@ -221,7 +246,10 @@ attribution, and we found no way for a script to download its sheets.
 
 - A modern hunter-education manual with an open license.
 - Plant identification with line drawings and a clear license for Baja
-  California, the desert Southwest, Alaska and British Columbia.
+  California and British Columbia. We found nothing for either.
+- For the desert Southwest we have trees and range plants. Still wanted:
+  cactus, agave and the smaller desert food plants.
+- An Alaska book about what to eat. The three we list identify plants.
 - Metal casting and foundry work.
 - Charcoal, acids and alkalis beyond what *Henley's* carries.
 - A model constitution beyond the US one.
