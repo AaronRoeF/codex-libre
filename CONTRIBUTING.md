@@ -36,8 +36,9 @@ adds a row to [LIBRARY.md](LIBRARY.md). Either way, include:
 - Text written, summarized or translated by AI. Medical and survival
   text is carried word for word from a named source.
 - The files themselves. Don't attach or commit books, archives or maps.
-  This repo holds links and records. The build fetches each item from
-  its publisher.
+  This repo holds links and records, and the build fetches each item
+  from its publisher. A work is copied in only when its publisher's
+  notice plainly allows it. Ask in an issue first.
 
 ## Send a device report
 
@@ -79,6 +80,6 @@ is a bug. Open an issue or send the fix.
 - If a site refuses automated reads, leave it alone. Open it in a
   browser or skip it.
 - Contributions are accepted under the repo's
-  [license](LICENSE): noncommercial use only.
+  [license](LICENSE): CC BY-NC-SA 4.0, non-commercial use only.
 - If you hold rights to something listed here and want it removed, open
   an issue and it comes out.

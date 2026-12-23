@@ -1,8 +1,9 @@
 # What's in the Codex Libre library
 
 This is the index: every shelf, where each item comes from, how big it
-is, and what its rights line says. Nothing here is hosted in this repo.
-Each row points at the publisher's own copy.
+is, and what its rights line says. Each row points at the publisher's
+own copy. One item is also copied into this repo, where its publisher's
+notice allows it: the first row under [Hunt](#hunt).
 
 **How to read the tables**
 
@@ -98,7 +99,7 @@ Our additions. Checked 2026-12-16 and 2026-12-17.
 
 | Title | Where | Size | Rights as stated |
 |---|---|---|---|
-| *Field Care of Harvested Big Game*, Circular 507, New Mexico State University Extension | [pubs.nmsu.edu](https://pubs.nmsu.edu/_circulars/CR507/) | web page, about 3,400 words, 7 line drawings | "Contents of publications may be freely reproduced for educational purposes. All other rights reserved." |
+| *Field Care of Harvested Big Game*, Circular 507, New Mexico State University Extension | [pubs.nmsu.edu](https://pubs.nmsu.edu/_circulars/CR507/), and [copied here](library/hunt/field-care-of-harvested-big-game/) | 1.4 MB PDF; about 2,700 words, 8 line drawings | "Contents of publications may be freely reproduced for educational purposes. All other rights reserved." |
 | *Save Game Meat: It Is Valuable*, US Fish and Wildlife Service, 1943 | [IA](https://archive.org/details/savegamemeatitis246rasm) | 0.6 MB | not in copyright; federal work |
 | *Home Tanning of Leather and Small Fur Skins*, USDA Farmers' Bulletin 1334, 1947 | [IA](https://archive.org/details/CAT87206840) | 1.5 MB | not in copyright; federal work |
 | *Conserving Hides: Skinning*, USDA, 1945 | [IA](https://archive.org/details/conservinghidess25clar) | 1.0 MB | not in copyright; federal work |

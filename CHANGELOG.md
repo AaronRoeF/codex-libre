@@ -1,3 +1,6 @@
 ## [2026-12-20] — v0.1.0 — First public draft: checked source lists, kit list, build log and one working map test. No installer yet.
 - Source commit: 0781cbe
 
+## [2026-12-23] — v0.2.0 — License is now CC BY-NC-SA 4.0, still non-commercial. First work copied in: New Mexico State University's field-care guide. Kit list names the Boox Palma 3 and carries confirmed prices. Build log entry 5.
+- Source commit: 029e5c1
+

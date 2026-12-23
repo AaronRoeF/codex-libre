@@ -1,19 +1,33 @@
 Codex Libre
-Required Notice: Copyright 2026 Aaron Fulkerson (https://github.com/AaronRoeF/codex-libre)
+Copyright 2026 Aaron Fulkerson (https://github.com/AaronRoeF/codex-libre)
 
 NOT FOR COMMERCIAL PURPOSES. Educational purposes only.
 
-The scripts, lists and documents in this repository are offered under the
-PolyForm Noncommercial License 1.0.0. See the LICENSE file.
+The lists, documents and scripts in this repository are licensed under
+the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0). See the LICENSE file, or
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+You may copy, change and share this work for non-commercial purposes, if
+you give credit and share your changes under the same license.
+
+WHAT THE LICENSE DOES NOT COVER
 
 The books, archives and maps this repository links to are the work of
 their authors and publishers and keep their own terms. This repository
-does not host them and does not relicense them. The rights line recorded
-for each item is in LIBRARY.md.
+does not relicense them. The rights line recorded for each item is in LIBRARY.md.
+
+One third-party work is copied into this repository under its publisher's
+own notice, and is not covered by the license above:
+
+  library/hunt/field-care-of-harvested-big-game/
+  "Field Care of Harvested Big Game", Circular 507, New Mexico State
+  University. "Contents of publications may be freely reproduced for
+  educational purposes. All other rights reserved."
 
 The sample image docs/img/topo-sample-boulder.png is derived from a US
 Geological Survey US Topo sheet (Boulder, Colorado), a work of the US
 government in the public domain.
 
-If you hold rights to something listed here and want it removed, open an
-issue and it will be removed.
+If you hold rights to something listed or copied here and want it
+removed, open an issue and it will be removed.

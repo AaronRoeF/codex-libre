@@ -183,3 +183,54 @@ the map problem. They can't help with a project they can't find.
 3. Browsing the map with no GPS.
 4. Contour lines north of 60 degrees.
 5. The test map sheet on real e-ink: contrast and panning.
+
+---
+
+## Entry 5, 2026-12-23: A new license, one guide copied in, a new reader
+
+**The license is now Creative Commons.** Version 0.1.0 went out under
+PolyForm Noncommercial 1.0.0. From this version the lists, documents and
+scripts are under [CC BY-NC-SA 4.0](LICENSE): copy, change and share,
+with credit, for non-commercial use, and share changes the same way.
+Creative Commons is the license most people already know for documents.
+
+**A mistake caught before release.** Briefly today the working
+copy carried the open version of the license, the one that allows
+selling. That was wrong for this project. The library builds in other
+people's non-commercial work, and the notice has said "not for commercial
+purposes" since the first release. Non-commercial stays.
+
+**The first work copied into the repo.** Until today the repo held links
+and never the works. Now it holds one:
+[*Field Care of Harvested Big Game*](library/hunt/field-care-of-harvested-big-game/),
+New Mexico State University's Circular 507. Its publisher's notice says
+the contents "may be freely reproduced for educational purposes".
+- The folder carries the publisher's PDF unchanged, a reading copy, the
+  eight line drawings, and a page recording the source, the date and the
+  rights line.
+- The reading copy was compared with the publisher's page word for word
+  by a program. The words match. One picture was left out, the author's
+  portrait.
+- The rule from here: a work is copied in only when its publisher's
+  notice plainly allows it. Everything else stays a link.
+
+**The reference reader changed before we bought one.**
+- Read today in [The eBook Reader's report](https://blog.the-ebook-reader.com/2026/11/18/new-boox-palma-3-now-available-to-order-via-amazon/)
+  of November 18: the black-and-white Boox Palma 2 has been out of stock
+  for most of the year, and the Palma 3 is on sale at $339.
+- The Palma 3 has the same battery size (3,950 mAh), 128 GB built in and
+  a card slot for cards up to 2 TB. The report doesn't mention GPS or a
+  water rating.
+- So the kit list now names the Palma 3. It costs about $89 more than the
+  Palma 2 did. We still haven't held either.
+
+**Kit prices, read today on the sellers' and reviewers' own pages**
+- Power bank, Nitecore NB10000 Gen 4: $83.95, 5.04 oz.
+- Solar panel, BigBlue SolarPowa 28: $100 list, 26.1 oz as weighed by
+  OutdoorGearLab.
+- Memory card: not confirmed. The stores that list it refused the
+  automated read, and we left the refusals alone. The range in
+  [KIT.md](KIT.md) comes from search results.
+
+**Still missing.** Plant identification with line drawings for Baja, the
+desert Southwest, Alaska and British Columbia. The search is running.

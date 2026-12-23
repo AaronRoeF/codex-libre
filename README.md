@@ -83,7 +83,7 @@ YOUR COMPUTER                        THE READER (airplane mode)
 ### The reference build
 
 - **Reader:** an Android e-ink reader with a memory card slot. The
-  reference device is the Boox Palma 2: a 6.13-inch black-and-white
+  reference device is the Boox Palma 3: a 6.13-inch black-and-white
   screen, 128 GB built in, and a microSD slot. Details and the rest of
   the kit are in [KIT.md](KIT.md).
 - **Three existing apps do the reading:**
@@ -143,7 +143,7 @@ in **[LIBRARY.md](LIBRARY.md)**. The short version:
 | Stay alive | 135 manuals in 11 categories: medical, survival, food and water, herbal medicine, radio, power, sanitation, mechanical, navigation, construction, metalworking | [SHTF](https://github.com/XyraSinclair/SHTF) | 590 MB |
 | Look up | English Wikipedia: medical articles, the most-read articles, or all of it, without pictures | [Kiwix](https://library.kiwix.org/) | 1.0, 3.2 or 49 GB |
 | Reference | 62 offline archives in 6 categories: medicine, survival, education, repair, agriculture, computing. The video collections are skipped for e-ink | [Project NOMAD](https://github.com/Crosstalk-Solutions/project-nomad) catalog | up to 86 GB |
-| Hunt | 9 titles: field care of big game, saving meat, tanning, hides and furs | our additions | about 11 MB |
+| Hunt | 9 titles: field care of big game ([copied into this repo](library/hunt/field-care-of-harvested-big-game/)), saving meat, tanning, hides and furs | our additions | about 11 MB |
 | Forage | 10 plant and mushroom books, each one checked for pictures that survive a grey screen | our additions | about 310 MB |
 | Rebuild | 30 titles: rules of order, the US Constitution, school readers, machine tools, electricity, paper, glass, concrete, printing | our additions | over 330 MB |
 | Maps, whole region | Roads, trails and towns, drawn on the device. Contour lines per the app's description, not yet tested by us | [Organic Maps](https://organicmaps.app/) | 4.2 GiB for the western US, western Canada and Alaska |
@@ -238,12 +238,17 @@ How to add a source, and the checks every item passes, are in
 
 **Not for commercial purposes. Educational purposes only.**
 
-- The scripts, lists and documents in this repo are under the
-  [PolyForm Noncommercial License 1.0.0](LICENSE). Use them, change them
-  and share them for any noncommercial purpose.
+- The lists, documents and scripts in this repo are under
+  [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](LICENSE)
+  (CC BY-NC-SA 4.0). Copy them, change them and share them for any
+  non-commercial purpose. Give credit, and share your changes under the
+  same license.
 - The books, archives and maps belong to their authors and publishers and
   keep their own terms. This repo links to them and records the rights
   line for each. It doesn't relicense them.
+- One guide is copied into this repo under its publisher's own notice:
+  [*Field Care of Harvested Big Game*](library/hunt/field-care-of-harvested-big-game/),
+  from New Mexico State University, reproduced for educational purposes.
 - If you hold rights to something listed here and want it removed, open
   an issue and it comes out.
 - The full notice is in [NOTICE](NOTICE).
