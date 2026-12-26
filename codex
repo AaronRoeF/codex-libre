@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Codex Libre wrapper: checks the Python version, then runs the package.
+set -u
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="$(command -v python3 || true)"
+if [ -z "$PY" ]; then
+  echo "Codex Libre needs Python 3.9 or newer. This machine has no python3." >&2
+  exit 2
+fi
+if ! "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'; then
+  echo "Codex Libre needs Python 3.9 or newer. This machine has $("$PY" -c 'import platform; print(platform.python_version())')." >&2
+  exit 2
+fi
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m codexlibre "$@"

@@ -1,0 +1,10 @@
+{
+  "name": "Boox Palma 3",
+  "internal_gb": 128,
+  "card_max_gb": 2048,
+  "apps": [
+    "koreader",
+    "kiwix",
+    "organicmaps"
+  ]
+}

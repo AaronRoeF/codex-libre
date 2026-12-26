@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head>
+<title>Listing of maps</title>
+<meta charset="utf-8">
+<style>
+table th { text-align: left; cursor: pointer; }
+table th.sorted:before { display: inline; content: "\25BC   "; }
+table th.inverted:before { display: inline; content: "\25B2   "; }
+</style>
+<script>
+window.onload = function() {
+	var headers = document.querySelectorAll("table thead th");
+	var rows = document.querySelectorAll("table tbody tr");
+	function unsortExcept(except) { for (var i = 0; i < headers.length; i++) if (i != except) headers[i].classList.remove("sorted", "inverted"); }
+	function getSortData(d) { var t = d.getAttribute("title"), c = d.textContent; return t ? parseInt(t) : /\/$/.test(c) ? ("_" + c) : c; }
+	function cmp(a, b) { return typeof a == "string" ? a.localeCompare(b) : a - b; }
+	function sortData(column, inverted) {
+		var sorted = Array.prototype.slice.call(rows);
+		sorted.sort(function (a, b) { return cmp(getSortData(a.children[column]), getSortData(b.children[column])) * (inverted ? -1 : 1); });
+		var b = sorted[0].parentElement;
+		b.appendChild(sorted[sorted.length - 1]);
+		for (var i = sorted.length - 2; i >= 0; i--) {
+			b.insertBefore(sorted[i], sorted[i + 1]);
+		}
+	}
+	for (var i = 0; i < headers.length; i++) {
+		headers[i].onclick = function(i) {
+			unsortExcept(i);
+			this.classList.add("sorted");
+			sortData(i, this.classList.toggle("inverted"));
+		}.bind(headers[i], i);
+	}
+};
+</script>
+</head><body>
+<h1>Listing of maps</h1>
+<table style="width: 100%">
+<thead>
+<tr><th class="sorted">Filename</th><th>Size</th><th>Last Modified</th></tr>
+<tr><td><a href="..">../</a></td>       <td>-</td>      <td>-</td></tr>
+</thead><tbody>
+<tr><td><a href="./261220/">261220/</a></td>        <td title="61440 B">-</td>  <td>2026-12-26 01:10</td></tr>
+<tr><td><a href="./261221/">261221/</a></td>        <td title="61440 B">-</td>  <td>2026-12-26 01:10</td></tr>
+<tr><td><a href="./261222/">261222/</a></td>        <td title="61440 B">-</td>  <td>2026-12-26 01:10</td></tr>
+<tr><td><a href="./README.md">README.md</a></td>        <td title="2385 B">2.3 KiB</td>  <td>2026-10-16 13:14</td></tr>
+<tr><td><a href="./README.txt">README.txt</a></td>        <td title="2382 B">2.3 KiB</td>  <td>2026-10-16 13:13</td></tr>
+<tbody></table>
+</body></html>

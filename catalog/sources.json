@@ -1,0 +1,12 @@
+{
+  "kiwix_listing": "https://download.kiwix.org/zim/{dir}/",
+  "maps_listing": "https://omaps.webfreak.org/maps/",
+  "hosts": [
+    "gutenberg.pglaf.org",
+    "archive.org",
+    "raw.githubusercontent.com",
+    "download.kiwix.org",
+    "omaps.webfreak.org",
+    "www.fs.usda.gov"
+  ]
+}

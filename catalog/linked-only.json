@@ -1,0 +1,20 @@
+{
+  "links": [
+    {
+      "url": "https://github.com/Crosstalk-Solutions/project-nomad",
+      "why": "A project's home page. LIBRARY.md cites its archive catalog as a reference. The build fetches none of it."
+    },
+    {
+      "url": "https://kiwix.org/",
+      "why": "The Kiwix project's home page. Kiwix's robots file closes its download host to automated readers, so the build fetches no archive. A person gets one by hand."
+    },
+    {
+      "url": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr118.pdf",
+      "why": "The Forest Service's own copy of Field Guide to Forest Plants of Northern Idaho. The host refused automated reads on 2026-12-25, so the build does not fetch it. A person can open it in a browser."
+    },
+    {
+      "url": "https://download.kiwix.org/zim/wikipedia/",
+      "why": "Kiwix's download listing for Wikipedia archives. Kiwix's robots file closes its download host to automated readers, so the build fetches no archive. A person gets one by hand."
+    }
+  ]
+}

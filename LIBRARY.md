@@ -50,6 +50,7 @@ WHO and Hesperian titles free for non-commercial use with attribution,
 Project Gutenberg texts in the US public domain. Read its
 [CONTENT-LICENSES.md](https://github.com/XyraSinclair/SHTF/blob/main/CONTENT-LICENSES.md)
 before you redistribute anything.
+The terms are each book's own; the collection's licence page sets them out by publisher, and a copy of that page is on the card.
 
 ---
 

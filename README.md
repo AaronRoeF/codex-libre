@@ -10,8 +10,9 @@ maps, and open archives. This repo is the list of what to load, the
 reasons behind each choice, and the build written down as it happens.
 
 > **Status, December 2026: early.** Here today: the checked source lists,
-> the kit list, the build log, and one working map test. The one-command
-> installer isn't written yet. You can still
+> the kit list, the build log, one working map test, and a first
+> command that fills a card ([Build it](#build-it)). It opens books, not
+> pages, and has no home screen yet. You can also
 > [assemble one by hand](#build-one-by-hand-today), and
 > [help is wanted](#contribute).
 
@@ -99,6 +100,12 @@ YOUR COMPUTER                        THE READER (airplane mode)
 We haven't run these apps on the reference device yet. The first device
 tests are listed in the [build log](BUILD-LOG.md).
 
+**Try the interface.** [docs/mock/index.html](docs/mock/index.html) is a
+clickable sketch of the three interfaces we weighed. It is one file with
+no network calls. Download it and open it in a browser. Option 2, the
+small home screen, is the one we chose. The sketch dates from 2026-12-23
+and the design has moved on since.
+
 ### Build one by hand today
 
 You don't need our installer to get most of the way.
@@ -133,6 +140,79 @@ land here.
 The test for done: in airplane mode, "purify water", "apply a
 tourniquet" and the map of home are each five presses or fewer from the
 home screen.
+
+### Build it
+
+The builder is a command called `codex`. It needs Python 3.9 or newer and
+nothing else. It is written for macOS and Linux. On a Mac, the
+`python3` that Apple's command line tools install is 3.9, and that is
+enough.
+
+```
+./codex check
+./codex size  --region NAME --reader NAME [--to DIR] [--with ID] [--without ID-OR-SECTION]
+./codex build --region NAME --reader NAME --to DIR [--places FILE] [--yes] [--with ID] [--without ID-OR-SECTION]
+```
+
+- `check` loads the whole catalog and says what is in it. It notes any
+  entry whose rights line was read more than 180 days ago.
+- `size` prints the size report and stops.
+- `build` prints the same report, asks `[y/N]`, then downloads. It
+  writes three files of its own: `RIGHTS.md`, `START-HERE.txt` and
+  `codex/index.json`. `--yes` skips the question.
+- `--to` is the card. It must be a folder that already exists. The build
+  never makes it, so a mistyped path cannot fill the wrong disk.
+- `--region` and `--reader` name a file in `catalog/regions` and
+  `catalog/readers`. `--without` takes an item id or a section name, such
+  as `forage`. `--with` adds an item marked `extra`.
+- `--places FILE` is your own list of places, kept outside this repo.
+  Copy `catalog/places.example.json` to start one. Its contents go only
+  into `codex/index.json` on the card. The build never prints them.
+
+The exit code is 0 when the card is built, skips included. It is 2 for a
+usage error, a no at the question or Ctrl-C, 3 when the pack does not
+fit, 4 when the catalog is invalid, and 5 when the card stops taking
+writes.
+
+A source that refuses an automated reader is skipped. The build lists it
+and moves on. It never retries a refusal or looks for another route to
+the same file. A host that asks it to slow down, or fails three files in
+a row, is asked for nothing more until the next run.
+
+A file already on the card is not fetched again. To get a newer copy of
+a book or map that has no checksum, delete it from the card and run the
+build again.
+
+This is the size report from a small real run, one map and five books:
+
+```
+Card plan for region test-small and reader boox-palma-3.
+
+  Maps             1    406.5 KB
+  Hunt             5      9.0 MB
+  total            6      9.4 MB
+
+Still to download: 9.4 MB.
+Free on the card: 23.0 GB.
+Download 9.4 MB to this card? [y/N]
+```
+
+That run fetched all six files, 9.4 MB, in about two minutes. A second
+run fetched nothing, because every file was already on the card.
+
+**The build does not fetch the encyclopedia archives.** The Kiwix
+download host's robots file closes it to automated readers, so the
+catalog lists no archive. Download one by hand from Kiwix.
+[LIBRARY.md](LIBRARY.md) lists them.
+
+**What this first build does not do yet**
+- It installs no app. It puts files on the card, and `START-HERE.txt` on
+  the card says which apps to install.
+- It opens books, not pages. The list names a book, never a page in it.
+- There is no home-screen app yet. The card's list, `codex/index.json`,
+  is waiting for one.
+- As of 2026-12-25, 56 of the 135 collection books have no checksum yet.
+  They still download. The rights record marks them "not pinned".
 
 ---
 
@@ -242,7 +322,11 @@ How to add a source, and the checks every item passes, are in
 
 **Not for commercial purposes. Educational purposes only.**
 
-- The lists, documents and scripts in this repo are under
+The code under `codexlibre/`, `codex`, `tools/` and `tests/` is under
+PolyForm Noncommercial 1.0.0, in [LICENSE-CODE](LICENSE-CODE). The lists
+and documents are under CC BY-NC-SA 4.0, in [LICENSE](LICENSE).
+
+- The lists and documents in this repo are under
   [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](LICENSE)
   (CC BY-NC-SA 4.0). Copy them, change them and share them for any
   non-commercial purpose. Give credit, and share your changes under the
@@ -252,7 +336,16 @@ How to add a source, and the checks every item passes, are in
   line for each. It doesn't relicense them.
 - One guide is copied into this repo under its publisher's own notice:
   [*Field Care of Harvested Big Game*](library/hunt/field-care-of-harvested-big-game/),
-  from New Mexico State University, reproduced for educational purposes.
+  from New Mexico State University. The notice reads: "Contents of
+  publications may be freely reproduced for educational purposes. All
+  other rights reserved." The guide is not under either license above.
+- The sample image `docs/img/topo-sample-boulder.png` is derived from a
+  US Geological Survey US Topo sheet (Boulder, Colorado), a work of the US
+  government in the public domain. It is not under either license above.
+- Three files under `tests/fixtures/` are recorded copies of pages we
+  did not write, kept so the tests need no network: two listings from
+  the map mirror omaps.webfreak.org and one file listing from GitHub.
+  They belong to their sources and are not under either license above.
 - If you hold rights to something listed here and want it removed, open
   an issue and it comes out.
 - The full notice is in [NOTICE](NOTICE).

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head>
+<title>Listing of 261222</title>
+<meta charset="utf-8">
+<style>
+table th { text-align: left; cursor: pointer; }
+table th.sorted:before { display: inline; content: "\25BC   "; }
+table th.inverted:before { display: inline; content: "\25B2   "; }
+</style>
+<script>
+window.onload = function() {
+	var headers = document.querySelectorAll("table thead th");
+	var rows = document.querySelectorAll("table tbody tr");
+	function unsortExcept(except) { for (var i = 0; i < headers.length; i++) if (i != except) headers[i].classList.remove("sorted", "inverted"); }
+	function getSortData(d) { var t = d.getAttribute("title"), c = d.textContent; return t ? parseInt(t) : /\/$/.test(c) ? ("_" + c) : c; }
+	function cmp(a, b) { return typeof a == "string" ? a.localeCompare(b) : a - b; }
+	function sortData(column, inverted) {
+		var sorted = Array.prototype.slice.call(rows);
+		sorted.sort(function (a, b) { return cmp(getSortData(a.children[column]), getSortData(b.children[column])) * (inverted ? -1 : 1); });
+		var b = sorted[0].parentElement;
+		b.appendChild(sorted[sorted.length - 1]);
+		for (var i = sorted.length - 2; i >= 0; i--) {
+			b.insertBefore(sorted[i], sorted[i + 1]);
+		}
+	}
+	for (var i = 0; i < headers.length; i++) {
+		headers[i].onclick = function(i) {
+			unsortExcept(i);
+			this.classList.add("sorted");
+			sortData(i, this.classList.toggle("inverted"));
+		}.bind(headers[i], i);
+	}
+};
+</script>
+</head><body>
+<h1>Listing of 261222</h1>
+<table style="width: 100%">
+<thead>
+<tr><th class="sorted">Filename</th><th>Size</th><th>Last Modified</th></tr>
+<tr><td><a href="..">../</a></td>       <td>-</td>      <td>-</td></tr>
+</thead><tbody>
+<tr><td><a href="./Abkhazia.mwm">Abkhazia.mwm</a></td>        <td title="9744427 B">9.3 MiB</td>  <td>2026-12-22 18:59</td></tr>
+<tr><td><a href="./Afghanistan.mwm">Afghanistan.mwm</a></td>        <td title="97502420 B">93 MiB</td>  <td>2026-12-22 17:25</td></tr>
+<tr><td><a href="./Canada_Alberta_Edmonton.mwm">Canada_Alberta_Edmonton.mwm</a></td>        <td title="123146163 B">117 MiB</td>  <td>2026-12-22 14:36</td></tr>
+<tr><td><a href="./Canada_Alberta_North.mwm">Canada_Alberta_North.mwm</a></td>        <td title="132962914 B">127 MiB</td>  <td>2026-12-22 18:45</td></tr>
+<tr><td><a href="./Canada_Alberta_South.mwm">Canada_Alberta_South.mwm</a></td>        <td title="84063784 B">80 MiB</td>  <td>2026-12-22 15:25</td></tr>
+<tr><td><a href="./Canada_British%20Columbia_Central.mwm">Canada_British Columbia_Central.mwm</a></td>        <td title="110948698 B">106 MiB</td>  <td>2026-12-22 18:47</td></tr>
+<tr><td><a href="./Canada_British%20Columbia_Far_North.mwm">Canada_British Columbia_Far_North.mwm</a></td>        <td title="28470005 B">27 MiB</td>  <td>2026-12-22 18:57</td></tr>
+<tr><td><a href="./Canada_British%20Columbia_Islands.mwm">Canada_British Columbia_Islands.mwm</a></td>        <td title="71669933 B">68 MiB</td>  <td>2026-12-22 17:50</td></tr>
+<tr><td><a href="./Canada_British%20Columbia_North.mwm">Canada_British Columbia_North.mwm</a></td>        <td title="228659299 B">218 MiB</td>  <td>2026-12-22 18:46</td></tr>
+<tr><td><a href="./Canada_British%20Columbia_Northeast.mwm">Canada_British Columbia_Northeast.mwm</a></td>        <td title="93118895 B">89 MiB</td>  <td>2026-12-22 18:59</td></tr>
+<tr><td><a href="./Canada_British%20Columbia_Southeast.mwm">Canada_British Columbia_Southeast.mwm</a></td>        <td title="105679442 B">101 MiB</td>  <td>2026-12-22 17:55</td></tr>
+<tr><td><a href="./Canada_British%20Columbia_Vancouver.mwm">Canada_British Columbia_Vancouver.mwm</a></td>        <td title="116085350 B">111 MiB</td>  <td>2026-12-22 14:05</td></tr>
+<tr><td><a href="./Canada_Yukon_North.mwm">Canada_Yukon_North.mwm</a></td>        <td title="23636394 B">23 MiB</td>  <td>2026-12-22 18:58</td></tr>
+<tr><td><a href="./Canada_Yukon_Whitehorse.mwm">Canada_Yukon_Whitehorse.mwm</a></td>        <td title="20992998 B">20 MiB</td>  <td>2026-12-22 18:57</td></tr>
+<tr><td><a href="./Mexico_California.mwm">Mexico_California.mwm</a></td>        <td title="60205673 B">57 MiB</td>  <td>2026-12-22 18:27</td></tr>
+<tr><td><a href="./Tokelau.mwm">Tokelau.mwm</a></td>        <td title="416279 B">407 KiB</td>  <td>2026-12-22 19:00</td></tr>
+<tr><td><a href="./US_Alaska.mwm">US_Alaska.mwm</a></td>        <td title="183303286 B">175 MiB</td>  <td>2026-12-22 17:54</td></tr>
+<tr><td><a href="./US_California_San%20Diego.mwm">US_California_San Diego.mwm</a></td>        <td title="108034675 B">103 MiB</td>  <td>2026-12-22 12:58</td></tr>
+<tr><td><a href="./US_New%20Mexico_Albuquerque.mwm">US_New Mexico_Albuquerque.mwm</a></td>        <td title="76073600 B">73 MiB</td>  <td>2026-12-22 15:26</td></tr>
+</tbody></table>
+</body></html>

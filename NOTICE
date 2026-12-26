@@ -3,13 +3,16 @@ Copyright 2026 Aaron Fulkerson (https://github.com/AaronRoeF/codex-libre)
 
 NOT FOR COMMERCIAL PURPOSES. Educational purposes only.
 
-The lists, documents and scripts in this repository are licensed under
+The lists and documents in this repository are licensed under
 the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
 International License (CC BY-NC-SA 4.0). See the LICENSE file, or
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 You may copy, change and share this work for non-commercial purposes, if
 you give credit and share your changes under the same license.
+
+The code in this repository is licensed under the PolyForm Noncommercial
+License 1.0.0. See the LICENSE-CODE file.
 
 WHAT THE LICENSE DOES NOT COVER
 
@@ -18,7 +21,7 @@ their authors and publishers and keep their own terms. This repository
 does not relicense them. The rights line recorded for each item is in LIBRARY.md.
 
 One third-party work is copied into this repository under its publisher's
-own notice, and is not covered by the license above:
+own notice, and is not covered by either license above:
 
   library/hunt/field-care-of-harvested-big-game/
   "Field Care of Harvested Big Game", Circular 507, New Mexico State
@@ -28,6 +31,12 @@ own notice, and is not covered by the license above:
 The sample image docs/img/topo-sample-boulder.png is derived from a US
 Geological Survey US Topo sheet (Boulder, Colorado), a work of the US
 government in the public domain.
+
+Three files under tests/fixtures/ are recorded copies of pages from
+other sites, kept so the tests need no network: maps-parent-listing.html
+and maps-folder-listing.html (omaps.webfreak.org) and github-tree.json
+(GitHub). They belong to their sources and are not covered by either
+license above.
 
 If you hold rights to something listed or copied here and want it
 removed, open an issue and it will be removed.

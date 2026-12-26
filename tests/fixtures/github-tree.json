@@ -1,0 +1,174 @@
+{
+ "sha": "7220185da055400fc16524e043b989032b9cc1d3",
+ "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/trees/7220185da055400fc16524e043b989032b9cc1d3",
+ "tree": [
+  {
+   "path": "CONTENT-LICENSES.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "f872ec398ad75829a931820531120c1b0330ddf0",
+   "size": 1992,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/f872ec398ad75829a931820531120c1b0330ddf0"
+  },
+  {
+   "path": "README.md",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "a5b1dc61360e83439fba99ec2d26b8e5cfa3b474",
+   "size": 11824,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/a5b1dc61360e83439fba99ec2d26b8e5cfa3b474"
+  },
+  {
+   "path": "kindle-ready",
+   "mode": "040000",
+   "type": "tree",
+   "sha": "bb83c102626ec1397bde399a2688e5b214c46d6a",
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/trees/bb83c102626ec1397bde399a2688e5b214c46d6a"
+  },
+  {
+   "path": "kindle-ready/01-Medical--FAO_Primary_Animal_Health_Worker.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "d638e32f50797f21908caa1459eb88e6e4aa0b09",
+   "size": 342687,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/d638e32f50797f21908caa1459eb88e6e4aa0b09"
+  },
+  {
+   "path": "kindle-ready/01-Medical--FEMA_Crisis_Counseling_Guide.pdf",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "4d70c236a05776a2ec23b5c81e1c7770be74d0ad",
+   "size": 1709589,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/4d70c236a05776a2ec23b5c81e1c7770be74d0ad"
+  },
+  {
+   "path": "kindle-ready/01-Medical--Hesperian_Where_No_Doctor_2024.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "d58c3c4bfa61555a5a2503a2cb07b5ffa982a0af",
+   "size": 334799,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/d58c3c4bfa61555a5a2503a2cb07b5ffa982a0af"
+  },
+  {
+   "path": "kindle-ready/01-Medical--TC4-02.1_First_Aid.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "0ca17af9774a1dd261f44956afeadbad5e2a9f6e",
+   "size": 738652,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/0ca17af9774a1dd261f44956afeadbad5e2a9f6e"
+  },
+  {
+   "path": "kindle-ready/01-Medical--WHO_Essential_Medicines_List_2025.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "e8e7b597b7ff99e77a47e7d88a76d58bd39e0b82",
+   "size": 240818,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/e8e7b597b7ff99e77a47e7d88a76d58bd39e0b82"
+  },
+  {
+   "path": "kindle-ready/01-Medical--WHO_Psychological_First_Aid_Guide.pdf",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "ae4924cf7857c99bce6fc239b3bfe8cd84d0c63e",
+   "size": 1487833,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/ae4924cf7857c99bce6fc239b3bfe8cd84d0c63e"
+  },
+  {
+   "path": "kindle-ready/01-Medical--WHO_Surgical_Care_District_Hospital.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "93e4ed9db1cc9edda1a745a10628da36ea090988",
+   "size": 6331798,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/93e4ed9db1cc9edda1a745a10628da36ea090988"
+  },
+  {
+   "path": "kindle-ready/01-Medical--Where_There_Is_No_Dentist_FULL.pdf",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "bcfb4861291cdc5e8910bdb562c50d6defa614a2",
+   "size": 7548494,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/bcfb4861291cdc5e8910bdb562c50d6defa614a2"
+  },
+  {
+   "path": "kindle-ready/05-Radio-Comms--ARRL_ARES_Field_Resources_Manual.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "579dd37dfc515a31772920affc39683dfd7985e8",
+   "size": 1088861,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/579dd37dfc515a31772920affc39683dfd7985e8"
+  },
+  {
+   "path": "kindle-ready/05-Radio-Comms--ARRL_ARES_Plan_2025.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "4eed5322d99b540d1a63144e6280b19b11d3374f",
+   "size": 11943,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/4eed5322d99b540d1a63144e6280b19b11d3374f"
+  },
+  {
+   "path": "kindle-ready/05-Radio-Comms--Baofeng_Radio_Manual_Archer.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "442b7281159623f62c1b38b1762737cd74adf0f0",
+   "size": 3291269,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/442b7281159623f62c1b38b1762737cd74adf0f0"
+  },
+  {
+   "path": "kindle-ready/05-Radio-Comms--Baofeng_UV-5R_Overview_K4MSU.pdf",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "29d31a1653e21b19d13a35be06ed0b2873921547",
+   "size": 4581956,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/29d31a1653e21b19d13a35be06ed0b2873921547"
+  },
+  {
+   "path": "kindle-ready/05-Radio-Comms--Baofeng_UV-5R_Programming_Guide.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "9c0fde77363de28b877dd39c6520ebbbaa55e3e1",
+   "size": 5558,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/9c0fde77363de28b877dd39c6520ebbbaa55e3e1"
+  },
+  {
+   "path": "kindle-ready/05-Radio-Comms--Baofeng_UV-5R_Quick_Setup.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "6305658789eb800772a3dda5bd76e91b8a1607a5",
+   "size": 3883,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/6305658789eb800772a3dda5bd76e91b8a1607a5"
+  },
+  {
+   "path": "kindle-ready/09-Navigation--Celestial_Navigation_Sextant_Intro.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "148866043aa1a428fad283671b8babdcb4991a69",
+   "size": 1102603,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/148866043aa1a428fad283671b8babdcb4991a69"
+  },
+  {
+   "path": "kindle-ready/09-Navigation--Celestial_Navigation_Short_Guide.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "657873b2e8d0ba91a01b9021692f9bad5068c347",
+   "size": 4116186,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/657873b2e8d0ba91a01b9021692f9bad5068c347"
+  },
+  {
+   "path": "kindle-ready/09-Navigation--Weather_Explained_McPherson.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "8c64d9a48ca6eeadb51af6ecba487f711ea476e6",
+   "size": 162662,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/8c64d9a48ca6eeadb51af6ecba487f711ea476e6"
+  },
+  {
+   "path": "kindle-ready/09-Navigation--Wind_and_Weather_McAdie.epub",
+   "mode": "100644",
+   "type": "blob",
+   "sha": "17f9f8e29338db7e701b80500d9e5c6a02ca26ba",
+   "size": 1777001,
+   "url": "https://api.github.com/repos/XyraSinclair/SHTF/git/blobs/17f9f8e29338db7e701b80500d9e5c6a02ca26ba"
+  }
+ ],
+ "truncated": false
+}

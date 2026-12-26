@@ -79,7 +79,8 @@ is a bug. Open an issue or send the fix.
   source somebody opened.
 - If a site refuses automated reads, leave it alone. Open it in a
   browser or skip it.
-- Contributions are accepted under the repo's
-  [license](LICENSE): CC BY-NC-SA 4.0, non-commercial use only.
+- Contributions are accepted under the repo's licenses, for
+  non-commercial use only: [CC BY-NC-SA 4.0](LICENSE) for lists and
+  documents, [PolyForm Noncommercial 1.0.0](LICENSE-CODE) for code.
 - If you hold rights to something listed here and want it removed, open
   an issue and it comes out.

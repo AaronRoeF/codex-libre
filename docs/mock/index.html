@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Libre: three ways to use it (clickable mock)</title>
+<style>
+  :root { --ink:#111; --paper:#f3f3ee; --mid:#8a8a84; --pale:#d6d6d0; --desk:#c9c9c3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--desk); color:var(--ink); font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { padding:14px 16px 6px; max-width:980px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  header p { margin:0; color:#333; }
+  .opts { display:flex; gap:8px; padding:10px 16px; max-width:980px; margin:0 auto; flex-wrap:wrap; }
+  .opts button { flex:1 1 150px; padding:10px 8px; border:2px solid var(--ink); background:var(--paper); font:inherit; font-weight:600; border-radius:6px; cursor:pointer; text-align:left; }
+  .opts button small { display:block; font-weight:400; color:#333; }
+  .opts button.on { background:var(--ink); color:#fff; }
+  .opts button.on small { color:#ddd; }
+  main { display:flex; gap:18px; padding:6px 16px 30px; max-width:980px; margin:0 auto; align-items:flex-start; flex-wrap:wrap; }
+  .device { width:min(340px, 92vw); background:#2a2a2a; border-radius:22px; padding:14px 12px 8px; flex:0 0 auto; margin:0 auto; }
+  .screen { background:var(--paper); aspect-ratio: 1 / 1.86; border-radius:4px; overflow:hidden; display:flex; flex-direction:column; position:relative; }
+  .screen.flash { filter:invert(1); }
+  .navbar { display:flex; justify-content:space-around; padding:8px 0 2px; }
+  .navbar .mini { color:#ddd; font-size:13px; align-self:center; }
+  .navbar button { background:none; border:1px solid #777; color:#ddd; border-radius:14px; padding:5px 20px; font:inherit; cursor:pointer; }
+  aside { flex:1 1 300px; min-width:280px; }
+  .card { background:var(--paper); border:1px solid var(--mid); border-radius:6px; padding:10px 12px; margin-bottom:10px; }
+  .card h3 { margin:0 0 6px; font-size:15px; }
+  .card ul { margin:4px 0 0; padding-left:18px; }
+  .card li { margin:2px 0; }
+  .count { font-size:26px; font-weight:700; }
+  .count.over { text-decoration:underline; }
+  .tasks { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
+  .tasks button { padding:7px 9px; border:1px solid var(--ink); background:#fff; border-radius:5px; font:inherit; cursor:pointer; }
+  .tasks button.on { background:var(--ink); color:#fff; }
+  table { border-collapse:collapse; width:100%; margin-top:6px; }
+  th, td { border:1px solid var(--mid); padding:4px 6px; text-align:center; font-size:13px; }
+  th:first-child, td:first-child { text-align:left; }
+  .msg { min-height:1.4em; font-weight:600; }
+  .fine { color:#333; font-size:13px; }
+
+  /* inside the reader */
+  .status { font-size:10px; display:flex; justify-content:space-between; padding:2px 8px; border-bottom:1px solid var(--pale); color:#333; }
+  .bar { padding:8px 10px; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .bar button { font:inherit; font-weight:400; border:1px solid var(--ink); background:var(--paper); border-radius:4px; padding:2px 8px; cursor:pointer; }
+  .bar.launcher { justify-content:center; font-weight:400; color:#333; }
+  .bar.kiwix { border-bottom:3px double var(--ink); }
+  .bar.ko { font-family: "Courier New", monospace; font-size:12px; border-bottom:1px dashed var(--ink); font-weight:400; }
+  .bar.maps { border-bottom:1px solid var(--ink); font-style:italic; }
+  .bar.codex { background:var(--ink); color:#fff; }
+  .bar.codex button { background:var(--ink); color:#fff; border-color:#fff; }
+  .via { font-size:11px; background:var(--pale); padding:3px 10px; }
+  .body { flex:1; overflow:auto; padding:8px 10px; }
+  .row { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; text-align:left; background:none; border:0; border-bottom:1px solid var(--pale); padding:11px 2px; font:inherit; color:var(--ink); cursor:pointer; }
+  .row small { display:block; color:#444; font-size:12px; }
+  .row.off { color:var(--mid); cursor:default; }
+  .row i { font-style:normal; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tile { border:2px solid var(--ink); border-radius:6px; background:none; padding:14px 8px; font:inherit; font-weight:700; text-align:left; cursor:pointer; color:var(--ink); min-height:74px; }
+  .tile small { display:block; font-weight:400; font-size:11px; color:#333; margin-top:3px; }
+  .icons { display:grid; grid-template-columns:repeat(3,1fr); gap:16px 8px; padding-top:30px; }
+  .icon { background:none; border:0; font:inherit; font-size:12px; text-align:center; cursor:pointer; color:var(--ink); }
+  .icon b { display:block; width:52px; height:52px; margin:0 auto 5px; border:2px solid var(--ink); border-radius:12px; line-height:48px; font-size:22px; }
+  .icon.off { color:var(--mid); cursor:default; } .icon.off b { border-color:var(--mid); }
+  .searchbox { display:block; width:100%; text-align:left; border:2px solid var(--ink); border-radius:18px; background:#fff; padding:8px 12px; font:inherit; color:#555; cursor:pointer; margin-bottom:10px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 10px; }
+  .chips button { border:1px solid var(--ink); background:#fff; border-radius:12px; padding:4px 10px; font:inherit; cursor:pointer; }
+  .grp { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#444; margin:10px 0 0; }
+  .page { font-family: Georgia, "Times New Roman", serif; }
+  .page h2 { font-size:19px; margin:4px 0; }
+  .src { font-size:12px; color:#333; margin:0 0 8px; font-style:italic; }
+  .fig { border:1px solid var(--ink); height:110px; display:flex; align-items:center; justify-content:center; font-size:12px; color:#444; margin:8px 0; background:repeating-linear-gradient(45deg, transparent 0 9px, #e4e4de 9px 10px); }
+  .sample { border-left:3px solid var(--ink); padding-left:8px; font-size:13px; }
+  .note { font-size:12px; background:var(--pale); padding:6px 8px; border-radius:4px; margin:8px 0; }
+  .tabs { display:flex; border-top:2px solid var(--ink); }
+  .tabs button { flex:1; background:none; border:0; border-right:1px solid var(--pale); padding:9px 0; font:inherit; font-size:12px; cursor:pointer; color:var(--ink); }
+  .tabs button.on { background:var(--ink); color:#fff; }
+  .pin { display:flex; gap:8px; margin-bottom:10px; }
+  .pin button { flex:1; border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:6px; padding:10px 6px; font:inherit; font-weight:700; cursor:pointer; }
+  svg.map { width:100%; height:auto; display:block; border:1px solid var(--ink); background:#fafaf6; }
+  .mapbtns { display:flex; gap:6px; margin-top:6px; }
+  .mapbtns button { flex:1; border:1px solid var(--ink); background:#fff; border-radius:4px; padding:6px; font:inherit; cursor:pointer; }
+  .pager { display:flex; justify-content:space-between; font-size:12px; margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Codex Libre: three ways to use it</h1>
+  <p>A clickable sketch of the reader for each option. Pick an option, pick a task, and count the presses. Grey only, like the screen.</p>
+  <p>Made on 2026-12-23 to choose an interface. Option 2, the small home screen, was chosen, and the design has moved on since. Nothing here opens a real file.</p>
+</header>
+
+<div class="opts" id="opts"></div>
+
+<main>
+  <section class="device">
+    <div class="screen" id="screen"></div>
+    <div class="navbar">
+      <button id="back">&#9665; Back</button>
+      <span class="mini">presses <b id="mini">0</b></span>
+      <button id="home">&#9675; Home</button>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h3>Try a task</h3>
+      <div class="fine">Each starts from the home screen. The goal is five presses or fewer.</div>
+      <div class="tasks" id="tasks"></div>
+      <div>Presses since Home: <span class="count" id="count">0</span></div>
+      <div class="msg" id="msg"></div>
+      <table id="score"></table>
+      <details class="fine"><summary>Show the shortest paths</summary><div id="hint"></div></details>
+    </div>
+    <div class="card" id="about"></div>
+    <div class="card fine">
+      <label><input type="checkbox" id="flash" checked> Flash the screen on each press, as e-ink does</label>
+      <p style="margin:6px 0 0">This is a sketch. Nobody has tried the real apps on the reader yet, so their screens will differ. The sample pages carry no real instructions: on the real card every manual page is the source's own text.</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+// ---------- content ----------
+const TREE = {
+  root:    { t:'Codex Libre', kids:['stay','look','hunt','forage','rebuild','maps'] },
+  stay:    { t:'Stay alive', d:'Water, bleeding, shelter, fire, knots', kids:['water','bleed','shelter','fire','b_knots'] },
+  water:   { t:'Water', kids:['p_purify','p_find'] },
+  bleed:   { t:'Bleeding', kids:['p_tq','p_pressure'] },
+  shelter: { t:'Shelter', kids:['p_shelter'] },
+  fire:    { t:'Fire', kids:['p_fire'] },
+  look:    { t:'Look up', d:'The offline encyclopedia', kids:['a_med','a_wiki','a_books'] },
+  hunt:    { t:'Hunt', d:'Field dressing, trapping', kids:['b_fieldcare'] },
+  forage:  { t:'Forage', d:'Plant and mushroom books', kids:['b_flora','b_chugach','b_mush'] },
+  rebuild: { t:'Rebuild', d:'Crafts, tools, textbooks', kids:['b_lathe'] },
+  maps:    { t:'Maps', d:'Your region, radios off', kids:['m_home','m_region','m_sheets'] },
+};
+const LEAF = {
+  p_purify:{ t:'Purify water' }, p_find:{ t:'Find water' },
+  p_tq:{ t:'Apply a tourniquet' }, p_pressure:{ t:'Pressure and packing' },
+  p_shelter:{ t:'Build a shelter' }, p_fire:{ t:'Start a fire' },
+  a_med:{ t:'Wikipedia: medicine', s:'1.0 GB' },
+  a_wiki:{ t:'Wikipedia: every article, no pictures', s:'49 GB' },
+  a_books:{ t:'Wikibooks', s:'3.3 GB' },
+  b_knots:{ t:'Knots, Splices and Rope Work', s:'Verrill, 1917', f:'survival' },
+  b_fieldcare:{ t:'Field Care of Harvested Big Game', s:'New Mexico State University', f:'hunt' },
+  b_flora:{ t:'An Illustrated Flora of the Pacific States', s:'Abrams, volume 1', f:'forage' },
+  b_chugach:{ t:'Plant identification guide: Chugach National Forest', s:'Alaska', f:'forage' },
+  b_mush:{ t:'Toadstools, Mushrooms, Fungi', s:'McIlvaine', f:'forage' },
+  b_lathe:{ t:'Elementary Lathe Practice', s:'Palmateer, 1917', f:'rebuild' },
+  m_home:{ t:'Home area', s:'your bookmark' },
+  m_region:{ t:'Whole region', s:'western US, western Canada, Alaska' },
+  m_sheets:{ t:'Official USGS sheets', s:'add-on, as grey pages' },
+};
+const ARTICLES = { a_med:['Tourniquet','Waterborne diseases','Hypothermia','Bone fracture'], a_wiki:['Water purification','Knot','Mesquite'], a_books:['First Aid','Cookbook'] };
+const SEARCH = {
+  tourniquet:{ manual:['p_tq','p_pressure'], ency:['Tourniquet','Emergency bleeding control'], maps:[] },
+  water:{ manual:['p_purify','p_find'], ency:['Water purification','Waterborne diseases'], maps:[] },
+  home:{ manual:[], ency:[], maps:['m_home'] },
+};
+const TASKS = { purify:{ t:'Purify water', leaf:'p_purify' }, tq:{ t:'Apply a tourniquet', leaf:'p_tq' }, map:{ t:'Home map', leaf:'m_home' } };
+const OPT = {
+  1:{ name:'Option 1', tag:'No new app', home:'launcher',
+      about:['<b>What we build:</b> a build script, and one small archive of our own that holds the index and the manuals.',
+             '<b>What you install:</b> three existing apps, the normal way: Kiwix, Organic Maps, KOReader.',
+             '<b>How it feels:</b> three apps with three looks. The index can tell you where a book or map is. It can\'t open it for you.',
+             '<b>Search:</b> one archive at a time. Maps are searched in the map app.',
+             '<b>Cost:</b> the least new code.'],
+      hint:'Purify water: Kiwix, Codex Libre index, Stay alive, Water, Purify water = 5. Tourniquet = 5. Home map: Organic Maps, Bookmarks, Home area = 3. Kiwix may reopen where you left it, which would save presses. Not tested.' },
+  2:{ name:'Option 2', tag:'Small home-screen app', home:'home',
+      about:['<b>What we build:</b> everything in option 1, plus one small Android app that becomes the home screen.',
+             '<b>What it does:</b> shows the subject tree and one search box, then opens the right app at the right page, book or place.',
+             '<b>How it feels:</b> one front door. Behind it you still see three apps with three looks.',
+             '<b>Search:</b> one box for manuals, book titles and map bookmarks. Wikipedia is still searched inside Kiwix.',
+             '<b>Cost:</b> an app to write and keep working. Builders install it by hand. Whether each app accepts "open at this spot" is believed, not tested.'],
+      hint:'Purify water: Stay alive, Water, Purify water = 3. Tourniquet = 3. Home map: Maps, Home area = 2.' },
+  3:{ name:'Option 3', tag:'One full app', home:'home',
+      about:['<b>What we build:</b> one app that reads the manuals, the encyclopedia, the books and the maps itself.',
+             '<b>How it feels:</b> one look everywhere. Pages link straight to an encyclopedia article or a place on the map.',
+             '<b>Search:</b> one box across everything.',
+             '<b>Cost:</b> months. We would rebuild map drawing, archive reading and book reading that three projects already maintain.'],
+      hint:'Purify water: Water (pinned), Purify water = 2. Tourniquet: Bleeding (pinned), Apply a tourniquet = 2. Home map: Maps tab = 1.' },
+};
+
+// ---------- state ----------
+let opt = 1, cur = OPT[1].home, hist = [], presses = 0, task = 'purify', done = false;
+const best = { 1:{}, 2:{}, 3:{} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const kind = id => ({ p:'page', a:'archive', b:'book', m:'map' })[id[0]];
+const label = id => (TREE[id] || LEAF[id]).t;
+
+// ---------- small builders ----------
+const row = (text, go, sub) => `<button class="row" data-go="${go}"><span>${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><i>&rsaquo;</i></button>`;
+const off = (text, sub) => `<div class="row off"><span>${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></div>`;
+const leafRow = (id, go) => row(LEAF[id].t, go || 'leaf:' + id, LEAF[id].s);
+const chips = () => `<div class="chips">${Object.keys(SEARCH).map(q => `<button data-go="results:${q}">${q}</button>`).join('')}</div>`;
+
+function mapSvg(title) {
+  let rings = '';
+  for (let i = 0; i < 7; i++) rings += `<ellipse cx="${118 + i * 3}" cy="${120 - i * 4}" rx="${96 - i * 13}" ry="${72 - i * 10}" fill="none" stroke="#555" stroke-width="${i % 3 === 0 ? 1.4 : 0.6}"/>`;
+  for (let i = 0; i < 4; i++) rings += `<ellipse cx="${250 - i * 2}" cy="${215 + i * 2}" rx="${58 - i * 13}" ry="${44 - i * 10}" fill="none" stroke="#555" stroke-width="0.6"/>`;
+  return `<svg class="map" viewBox="0 0 320 300" role="img" aria-label="Sample map">
+    ${rings}
+    <path d="M0 250 C60 230 90 270 150 240 S 250 150 320 165" fill="none" stroke="#111" stroke-width="2.2"/>
+    <path d="M20 0 C40 80 10 150 60 210 S 120 280 110 300" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="5 3"/>
+    <path d="M0 60 L120 95 L200 70 L320 110" fill="none" stroke="#111" stroke-width="3"/><path d="M0 60 L120 95 L200 70 L320 110" fill="none" stroke="#fafaf6" stroke-width="1.2"/>
+    <text x="126" y="98" font-size="10" font-family="Georgia,serif">2,410</text>
+    <text x="196" y="190" font-size="9" font-style="italic" font-family="Georgia,serif">creek</text>
+    <rect x="6" y="6" width="150" height="18" fill="#fafaf6" stroke="#111"/><text x="11" y="19" font-size="11" font-family="Arial,sans-serif">${esc(title)}</text>
+  </svg>`;
+}
+
+// ---------- leaf views ----------
+function pageView(id) {
+  const see = opt === 3
+    ? `<div class="grp">See also</div>${row('Waterborne diseases', 'article:Waterborne diseases', 'encyclopedia')}${row('Home area', 'leaf:m_home', 'map')}`
+    : `<div class="note">To look something up, open the Wikipedia archive in Kiwix and search there.</div>`;
+  return `<article class="page"><h2>${esc(LEAF[id].t)}</h2>
+    <p class="src">From a named field manual, word for word.</p>
+    <div class="fig">the manual's own drawing</div>
+    <p class="sample">Sample page. On the real card this is the manual's own chapter, with its own drawings. Nothing is rewritten or summarized by a machine.</p>
+    <div class="pager"><span>&lsaquo; previous</span><span>next &rsaquo;</span></div></article>${see}`;
+}
+function archiveView(id) {
+  return `<div class="searchbox" style="cursor:default">Search this archive</div>
+    ${ARTICLES[id].map(a => row(a, 'article:' + a)).join('')}${off('and many thousands more')}`;
+}
+function articleView(name) {
+  return `<article class="page"><h2>${esc(name)}</h2><p class="src">From the offline encyclopedia.</p>
+    <p class="sample">Sample article. On the real card this is the encyclopedia's own text.</p></article>`;
+}
+function bookView(id) {
+  return `<article class="page"><h2>${esc(LEAF[id].t)}</h2><p class="src">${esc(LEAF[id].s || '')}</p>
+    <div class="fig" style="height:150px">a page of the book, with its line drawings</div>
+    <div class="pager"><span>&lsaquo; page</span><span>12 of 200</span><span>page &rsaquo;</span></div></article>`;
+}
+function mapView(id) {
+  if (id === 'm_sheets') return `<article class="page"><h2>Official USGS sheets</h2><p class="src">Grey pages, one sheet at a time.</p>${mapSvg('Sheet: home quadrangle')}
+    <div class="mapbtns"><button data-noop>&uarr; N</button><button data-noop>&darr; S</button><button data-noop>&larr; W</button><button data-noop>&rarr; E</button></div></article>`;
+  const bm = opt === 1 ? `<div class="mapbtns"><button data-go="bookmarks">Bookmarks</button><button data-noop>Search</button></div>` : '';
+  return `${mapSvg(LEAF[id].t)}${bm}<div class="note">No position dot. The reader has no GPS that we could find, so you find yourself on the map by the ground.</div>`;
+}
+function leafView(id) {
+  const k = kind(id);
+  if (k === 'page') return pageView(id);
+  if (k === 'archive') return archiveView(id);
+  if (k === 'book') return bookView(id);
+  return mapView(id);
+}
+const appOf = id => kind(id) === 'book' || id === 'm_sheets' ? 'ko' : kind(id) === 'map' ? 'maps' : 'kiwix';
+const APPNAME = { kiwix:'Kiwix', ko:'KOReader', maps:'Organic Maps', codex:'Codex Libre', launcher:'' };
+
+// ---------- screens ----------
+function treeRows(node) {
+  return TREE[node].kids.map(k => {
+    if (TREE[k]) return row(TREE[k].t, 'tree:' + k, TREE[k].d);
+    if (opt === 1 && kind(k) !== 'page') return leafRow(k, 'pointer:' + k);
+    return leafRow(k);
+  }).join('');
+}
+function results(q) {
+  const r = SEARCH[q]; let h = `<div class="searchbox" style="cursor:default">${esc(q)}</div>`;
+  if (opt === 1) {
+    h += `<div class="grp">In the Codex Libre index</div>` + (r.manual.length ? r.manual.map(id => leafRow(id)).join('') : off('Nothing in the manuals'));
+    h += `<div class="note">This searched the index only. For Wikipedia, open that archive from the Kiwix library and search again. For a place, search in the map app.</div>`;
+  } else {
+    if (r.manual.length) h += `<div class="grp">Manuals</div>` + r.manual.map(id => leafRow(id)).join('');
+    if (r.maps.length) h += `<div class="grp">Maps</div>` + r.maps.map(id => leafRow(id)).join('');
+    if (opt === 3 && r.ency.length) h += `<div class="grp">Encyclopedia</div>` + r.ency.map(a => row(a, 'article:' + a)).join('');
+    if (opt === 2) h += `<div class="grp">Encyclopedia</div>` + row(`Search Wikipedia for "${q}" in Kiwix`, 'leaf:a_med');
+  }
+  return h;
+}
+
+function screen(id) {
+  const [v, arg] = id.split(/:(.*)/s);
+  // Option 1: the reader's own home screen and three separate apps
+  if (v === 'launcher') return { app:'launcher', title:'Home screen', body:`<div class="icons">
+      <button class="icon" data-go="kiwixlib"><b>K</b>Kiwix</button>
+      <button class="icon" data-go="leaf:m_region"><b>M</b>Organic Maps</button>
+      <button class="icon" data-go="ko"><b>R</b>KOReader</button>
+      <div class="icon off"><b>&middot;</b>Library</div><div class="icon off"><b>&middot;</b>Settings</div><div class="icon off"><b>&middot;</b>Store</div></div>` };
+  if (v === 'kiwixlib') return { app:'kiwix', title:'Kiwix: your archives', body: row('Codex Libre index', 'tree:root', 'ours: the subject tree and the manuals') + ['a_med','a_wiki','a_books'].map(a => leafRow(a)).join('') };
+  if (v === 'ko') return { app:'ko', title:'KOReader / card', body: ['survival','hunt','forage','rebuild'].map(f => row('books/' + f + '/', 'kofolder:' + f)).join('') + row('sheets/', 'leaf:m_sheets', 'official map sheets') };
+  if (v === 'kofolder') return { app:'ko', title:'KOReader / books/' + arg, body: Object.keys(LEAF).filter(k => LEAF[k].f === arg).map(k => leafRow(k)).join('') + off('more titles in the real build') };
+  if (v === 'bookmarks') return { app:'maps', title:'Organic Maps: bookmarks', body: leafRow('m_home') + leafRow('m_region') };
+  if (v === 'pointer') {
+    const k = kind(arg), where = k === 'archive' ? `Go back to the Kiwix library and open <b>${esc(LEAF[arg].t)}</b>.`
+      : arg === 'm_sheets' ? 'Press Home, open <b>KOReader</b>, then <b>sheets/</b>.'
+      : k === 'book' ? `Press Home, open <b>KOReader</b>, then <b>books/${LEAF[arg].f}/</b>.`
+      : 'Press Home, open <b>Organic Maps</b>, then <b>Bookmarks</b>.';
+    return { app:'kiwix', title:'Codex Libre index', search:true, body:`<article class="page"><h2>${esc(LEAF[arg].t)}</h2><p class="src">${esc(LEAF[arg].s || '')}</p>
+      <div class="note">This lives in another app. The index can't open it for you.</div><p>${where}</p></article>` };
+  }
+  // Shared: the subject tree
+  if (v === 'tree') {
+    if (opt === 1) return { app:'kiwix', title: arg === 'root' ? 'Codex Libre index' : TREE[arg].t, search:true, body: treeRows(arg) };
+    return { app:'codex', title: TREE[arg].t, tabs: opt === 3, body: treeRows(arg) };
+  }
+  // Options 2 and 3: our own home
+  if (v === 'home') {
+    const tiles = `<div class="grid">${TREE.root.kids.map(k => `<button class="tile" data-go="tree:${k}">${esc(TREE[k].t)}<small>${esc(TREE[k].d)}</small></button>`).join('')}</div>`;
+    const sb = `<button class="searchbox" data-go="search">Search everything on the card</button>`;
+    if (opt === 2) return { app:'codex', title:'Codex Libre', body: `<button class="searchbox" data-go="search">Search manuals, books and maps</button>` + tiles };
+    return { app:'codex', title:'Codex Libre', tabs:true, tab:'home', body: sb + `<div class="pin"><button data-go="tree:bleed">Bleeding</button><button data-go="tree:water">Water</button></div>` + tiles };
+  }
+  if (v === 'shelf') return { app:'codex', title:'Shelf', tabs:true, tab:'shelf', body: Object.keys(LEAF).filter(k => kind(k) === 'book').map(k => leafRow(k)).join('') + off('more titles in the real build') };
+  if (v === 'search') return { app: opt === 1 ? 'kiwix' : 'codex', title: opt === 1 ? 'Search the index' : 'Search', tabs: opt === 3, tab:'search',
+      body:`<div class="searchbox" style="cursor:default">Type a word</div><div class="fine">Typing isn't mocked. Tap one:</div>${chips()}` };
+  if (v === 'results') return { app: opt === 1 ? 'kiwix' : 'codex', title:'Results', tabs: opt === 3, tab:'search', body: results(arg) };
+  if (v === 'article') return { app: opt === 3 ? 'codex' : 'kiwix', title: opt === 3 ? 'Encyclopedia' : 'Kiwix', tabs: opt === 3, via: opt === 2, body: articleView(arg) };
+  if (v === 'leaf') {
+    const a = opt === 3 ? 'codex' : appOf(arg);
+    const title = opt === 3 ? ({ page:'Manual', archive:'Encyclopedia', book:'Shelf', map:'Maps' })[kind(arg)] : APPNAME[a] + (a === 'kiwix' && kind(arg) === 'archive' ? ': ' + LEAF[arg].t : '');
+    return { app:a, title, tabs: opt === 3, tab: opt === 3 && arg === 'm_home' ? 'maps' : '', via: opt === 2, search: opt === 1 && kind(arg) === 'page', body: leafView(arg) };
+  }
+  return { app:'launcher', title:'?', body:'' };
+}
+
+// ---------- render ----------
+function render() {
+  const s = screen(cur);
+  const tabs = s.tabs ? `<div class="tabs">${[['home','Home','home'],['search','Search','search'],['maps','Maps','leaf:m_home'],['shelf','Shelf','shelf']]
+      .map(([k, t, go]) => `<button data-go="${go}" data-tab class="${s.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>` : '';
+  $('#screen').innerHTML = `<div class="status"><span>airplane mode</span><span>battery 82%</span></div>
+    <div class="bar ${s.app}"><span>${esc(s.title)}</span>${s.search ? '<button data-go="search">Search</button>' : ''}</div>
+    ${s.via ? '<div class="via">Opened by Codex Libre. Back returns to it.</div>' : ''}
+    <div class="body">${s.body}</div>${tabs}`;
+  $('#count').textContent = presses; $('#mini').textContent = presses;
+  $('#count').className = 'count' + (presses > 5 ? ' over' : '');
+  if (!done && cur === 'leaf:' + TASKS[task].leaf) {
+    done = true;
+    const b = best[opt][task];
+    if (b === undefined || presses < b) best[opt][task] = presses;
+    $('#msg').textContent = `Reached "${TASKS[task].t}" in ${presses} ${presses === 1 ? 'press' : 'presses'}` + (presses > 5 ? '. Over five.' : '.');
+  }
+  $('#score').innerHTML = `<tr><th>Fewest presses so far</th>${[1,2,3].map(o => `<th>Option ${o}</th>`).join('')}</tr>` +
+    Object.keys(TASKS).map(t => `<tr><td>${TASKS[t].t}</td>${[1,2,3].map(o => `<td>${best[o][t] === undefined ? '&middot;' : best[o][t]}</td>`).join('')}</tr>`).join('');
+  $('#opts').innerHTML = [1,2,3].map(o => `<button data-opt="${o}" class="${o === opt ? 'on' : ''}">${OPT[o].name}<small>${OPT[o].tag}</small></button>`).join('');
+  $('#tasks').innerHTML = Object.keys(TASKS).map(t => `<button data-task="${t}" class="${t === task ? 'on' : ''}">${TASKS[t].t}</button>`).join('');
+  $('#about').innerHTML = `<h3>${OPT[opt].name}: ${OPT[opt].tag}</h3><ul>${OPT[opt].about.map(a => `<li>${a}</li>`).join('')}</ul>`;
+  $('#hint').textContent = OPT[opt].hint;
+}
+function flash() {
+  if (!$('#flash').checked) return;
+  const s = $('#screen'); s.classList.add('flash'); setTimeout(() => s.classList.remove('flash'), 90);
+}
+function goHome() { cur = OPT[opt].home; hist = []; presses = 0; done = false; $('#msg').textContent = ''; flash(); render(); }
+function go(id) { hist.push(cur); cur = id; presses++; flash(); render(); }
+
+$('#screen').addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-noop]'); if (!b) return;
+  if (b.hasAttribute('data-noop')) { presses++; flash(); render(); return; }
+  go(b.getAttribute('data-go'));
+});
+$('#back').addEventListener('click', () => { if (!hist.length) return; cur = hist.pop(); presses++; flash(); render(); });
+$('#home').addEventListener('click', goHome);
+$('#opts').addEventListener('click', e => { const b = e.target.closest('[data-opt]'); if (!b) return; opt = +b.dataset.opt; goHome(); });
+$('#tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; task = b.dataset.task; goHome(); });
+render();
+</script>
+</body>
+</html>

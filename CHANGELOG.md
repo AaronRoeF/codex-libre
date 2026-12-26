@@ -13,3 +13,6 @@
 ## [2026-12-23] — v0.2.3 — Interface decided: a small home screen of our own that hands off to the three reading apps. Build log entry 8.
 - Source commit: 095f0c0
 
+## [2026-12-26] — v0.3.0 — The card builder: one command fills a card from the catalog (197 items, maps by region) and writes a rights record, a start page and a list. Code under PolyForm Noncommercial. A clickable sketch of the interface. Build log entries 9 and 10.
+- Source commit: f8d5327
+

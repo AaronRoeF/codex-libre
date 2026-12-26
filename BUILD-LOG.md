@@ -341,3 +341,121 @@ card still works, in more presses.
 
 **No code yet.** The mock is a sketch on a laptop screen. The reader
 tests come first.
+
+---
+
+## Entry 9, 2026-12-25: One command fills a card
+
+**The question.** Can one command turn the catalog into a card, and does
+it behave when a source says no?
+
+**What we did.** Wired the pieces into a command line with three
+commands: `check`, `size` and `build`. Then ran it once for real, on
+Python 3.9.6, the version Apple's command line tools install on a Mac.
+The run was trimmed to a
+small pack: one small map (Tokelau), four Project
+Gutenberg books and the one guide copied into this repo.
+
+**The size report, before any download**
+- Maps: 1 file, 406.5 KB.
+- Hunt: 5 files, 9.0 MB.
+- Total: 6 files, 9.4 MB, with 23.0 GB free on the target folder.
+
+**First run, 2026-12-25**
+- We answered yes at the question. It fetched 6 files, 9.4 MB, and
+  skipped none.
+- It took about two minutes. Most of that was one 3.6 MB book from
+  Project Gutenberg's own mirror, which took about a minute. The build
+  waits at least a second between requests to one host.
+- The pack's files and listings sit on two hosts: `omaps.webfreak.org`
+  and `gutenberg.pglaf.org`. We trimmed the pack so the run needed no
+  other host.
+
+**Second run**
+- It fetched nothing. All 6 files were already there, and it finished in
+  about two seconds. No file whose catalog size had drifted from the
+  server's was in this pack, so the known open item (a drifted book is
+  fetched again) did not show.
+
+**What we read on the card, by eye**
+- `START-HERE.txt` reads right. It names KOReader and Organic Maps, lists
+  the Maps and Hunt shelves, and lists what the card is missing: four
+  empty sections, the home-screen app and the index archive.
+- `codex/index.json` reads right. Five books and the map, two levels
+  deep, no link strings.
+- `RIGHTS.md` had two things to fix, and both were fixed the same day.
+  Its date column held the day the file was put on the card but was
+  headed "Checked on", which claims something else. The header now reads
+  "On card as of". And the map row said "not pinned", which is true but
+  reads like a book's missing checksum. A line under the table now says
+  what "not pinned" means.
+
+**What this does not settle**
+- No archive is in the catalog. The Kiwix download host's robots file
+  closes it to automated readers, so a person downloads one by hand.
+- 56 of the 135 collection books have no checksum yet, as of today.
+  They still download, and the rights record marks them "not pinned".
+- Nothing here ran on the reader. The card opens books, not pages, and
+  there is no home screen yet.
+- The Linux check is a workflow file. It has not run yet, because it
+  runs on GitHub after a push.
+
+**The license.** On 2026-12-25 the code moved to PolyForm Noncommercial
+1.0.0, in `LICENSE-CODE`. The lists and documents stay under CC BY-NC-SA
+4.0, in `LICENSE`.
+
+## Entry 10, 2026-12-25: A review of the whole build
+
+**The question.** A second reader went over every change since the
+work on the build began. What did it find, and what changed?
+
+**What it found.** Plan, fetch and the rights record each had their own
+idea of when a file is already on the card, and they did not agree. A
+web page saved under a map's name could count as a map. The rights
+record only listed files in this run's plan, so a file an earlier run
+left on the card had no row. A resume could join the start of one
+version of a file to the end of another. A host that refused kept
+being asked, file after file. The 135 rows from the SHTF collection point to its licence page,
+but `--without look-up` could leave that page off the card. And
+`--without maps` did nothing.
+
+**What changed.**
+- One test now decides whether a file is on the card, and plan, fetch
+  and the rights record all use it. A file with a checksum must have
+  the catalog's size, and fetch also checks the checksum. A file
+  without one must hold something and start the way its type should.
+- The rights record lists every file of the library on the card. A
+  file an earlier run left there gets a row too, and the build counts
+  it as kept. The header reads "On card as of".
+- A resume asks for the rest of the same version. If the server names
+  another version, the build starts the file again.
+- A host that answers 429 is asked for nothing more in that run. So is
+  a host that fails three items in a row.
+- Each SHTF row now says it requires the licence page, so the page
+  stays on the card whenever a row that needs it does. The build says
+  so when it keeps it.
+- The Forest Service's copy of the Northern Idaho plant guide moved to
+  the linked list, because that host refused automated reads. The
+  catalog now has 197 items.
+- `--without maps` leaves the maps out. A bad places file gives one
+  sentence that names the file and the entry by number. Ctrl-C still
+  writes the rights record, the start page and the list.
+
+**What we checked, and how.** The tests run against a small server on
+this computer, never the real hosts. They pass on Python 3.9.6 and on
+the newer Python here: 190 tests, with one skipped on 3.9.6. No build
+ran against the real catalog for this entry.
+
+**Added on 2026-12-26, before the release.** Three more things.
+
+- One real run after the fixes: one small map from the map mirror onto
+  an empty folder, on Python 3.9.6. It arrived at 416,279 bytes, the
+  size the mirror's listing gave. A second run asked nothing and fetched
+  nothing. No run has yet read archive.org or the collection's host
+  through the builder.
+- The rights record's opening lines now say only what was checked. A
+  file marked "pinned" matches the catalog's checksum. A file marked
+  "not pinned" was compared with nothing.
+- The clickable sketch from entry 8 is in the repo, at
+  `docs/mock/index.html`. It shows the three interfaces as they stood on
+  2026-12-23.

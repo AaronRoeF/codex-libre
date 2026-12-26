@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "section": "stay-alive",
+      "kind": "book",
+      "tier": "core",
+      "id": "pg-verrill-knots-splices",
+      "title": "Knots, Splices and Rope Work",
+      "shelf": "Knots and rope",
+      "source": "https://www.gutenberg.org/ebooks/13510",
+      "rights": "public domain in the USA",
+      "checked": "2026-12-23",
+      "url": "https://gutenberg.pglaf.org/cache/epub/13510/pg13510-images-3.epub",
+      "file": "pg13510.epub",
+      "bytes": 1916464,
+      "unpinned": "Project Gutenberg rebuilds its files, so no checksum is kept; the size is the mirror's on 2026-12-25"
+    },
+    {
+      "section": "stay-alive",
+      "kind": "book",
+      "tier": "core",
+      "id": "pg-jutsum-knots-bends-splices",
+      "title": "Knots, Bends, Splices",
+      "shelf": "Knots and rope",
+      "source": "https://www.gutenberg.org/ebooks/30983",
+      "rights": "public domain in the USA",
+      "checked": "2026-12-23",
+      "url": "https://gutenberg.pglaf.org/cache/epub/30983/pg30983-images-3.epub",
+      "file": "pg30983.epub",
+      "bytes": 2270504,
+      "unpinned": "Project Gutenberg rebuilds its files, so no checksum is kept; the size is the mirror's on 2026-12-25"
+    },
+    {
+      "section": "stay-alive",
+      "kind": "book",
+      "tier": "core",
+      "id": "pg-ropes-and-tackle",
+      "title": "The Use of Ropes and Tackle",
+      "shelf": "Knots and rope",
+      "source": "https://www.gutenberg.org/ebooks/56585",
+      "rights": "public domain in the USA",
+      "checked": "2026-12-23",
+      "url": "https://gutenberg.pglaf.org/cache/epub/56585/pg56585-images-3.epub",
+      "file": "pg56585.epub",
+      "bytes": 128328,
+      "unpinned": "Project Gutenberg rebuilds its files, so no checksum is kept; the size is the mirror's on 2026-12-25"
+    },
+    {
+      "section": "stay-alive",
+      "kind": "book",
+      "tier": "core",
+      "id": "pg-hasluck-knotting-splicing",
+      "title": "Knotting and Splicing Ropes and Cordage",
+      "shelf": "Knots and rope",
+      "source": "https://www.gutenberg.org/ebooks/70874",
+      "rights": "public domain in the USA",
+      "checked": "2026-12-23",
+      "url": "https://gutenberg.pglaf.org/cache/epub/70874/pg70874-images-3.epub",
+      "file": "pg70874.epub",
+      "bytes": 2114800,
+      "unpinned": "Project Gutenberg rebuilds its files, so no checksum is kept; the size is the mirror's on 2026-12-25"
+    },
+    {
+      "section": "stay-alive",
+      "kind": "book",
+      "tier": "core",
+      "id": "pg-aldridge-knots",
+      "title": "Knots: A Study of Marlinespike Seamanship",
+      "shelf": "Knots and rope",
+      "source": "https://www.gutenberg.org/ebooks/78376",
+      "rights": "public domain in the USA",
+      "checked": "2026-12-23",
+      "url": "https://gutenberg.pglaf.org/cache/epub/78376/pg78376-images-3.epub",
+      "file": "pg78376.epub",
+      "bytes": 6442869,
+      "unpinned": "Project Gutenberg rebuilds its files, so no checksum is kept; the size is the mirror's on 2026-12-25"
+    }
+  ]
+}
