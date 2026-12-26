@@ -459,3 +459,8 @@ ran against the real catalog for this entry.
 - The clickable sketch from entry 8 is in the repo, at
   `docs/mock/index.html`. It shows the three interfaces as they stood on
   2026-12-23.
+
+**After the release, same day.** The repo's test run on GitHub failed on
+its first try. GitHub's newest Ubuntu image offers no Python 3.9, so the
+3.9 leg could not start. That leg now runs on Ubuntu 24.04, which still
+has 3.9. Entry 9 had said this check had never run. Now it has.

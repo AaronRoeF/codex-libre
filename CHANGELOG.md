@@ -16,3 +16,6 @@
 ## [2026-12-26] — v0.3.0 — The card builder: one command fills a card from the catalog (197 items, maps by region) and writes a rights record, a start page and a list. Code under PolyForm Noncommercial. A clickable sketch of the interface. Build log entries 9 and 10.
 - Source commit: f8d5327
 
+## [2026-12-26] — v0.3.1 — The Python 3.9 test leg runs on Ubuntu 24.04, because GitHub's newest image has no 3.9.
+- Source commit: b06b134
+
