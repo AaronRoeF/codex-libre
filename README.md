@@ -100,12 +100,12 @@ YOUR COMPUTER                        THE READER (airplane mode)
 We haven't run these apps on the reference device yet. The first device
 tests are listed in the [build log](BUILD-LOG.md).
 
-**Try the interface.** A clickable sketch of the three interfaces we
-weighed is live at
+**Try the interface.** A clickable sketch of the home-screen app is
+live at
 [AaronRoeF.github.io/codex-libre/mock/](https://AaronRoeF.github.io/codex-libre/mock/).
-Option 2, the small home screen, is the one we chose. The sketch dates
-from 2026-12-23 and the design has moved on since. It is one file with no
-network calls, at [docs/mock/index.html](docs/mock/index.html).
+It shows the catalog's own shelves and titles. The app is designed and
+not yet written, and nothing in the sketch opens a real file. It is one
+file with no network calls, at [docs/mock/index.html](docs/mock/index.html).
 
 ### Build one by hand today
 

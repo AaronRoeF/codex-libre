@@ -3,19 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codex Libre: three ways to use it (clickable mock)</title>
+<title>Codex Libre: the home-screen app (clickable sketch)</title>
 <style>
   :root { --ink:#111; --paper:#f3f3ee; --mid:#8a8a84; --pale:#d6d6d0; --desk:#c9c9c3; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--desk); color:var(--ink); font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
   header { padding:14px 16px 6px; max-width:980px; margin:0 auto; }
   h1 { font-size:20px; margin:0 0 4px; }
-  header p { margin:0; color:#333; }
-  .opts { display:flex; gap:8px; padding:10px 16px; max-width:980px; margin:0 auto; flex-wrap:wrap; }
-  .opts button { flex:1 1 150px; padding:10px 8px; border:2px solid var(--ink); background:var(--paper); font:inherit; font-weight:600; border-radius:6px; cursor:pointer; text-align:left; }
-  .opts button small { display:block; font-weight:400; color:#333; }
-  .opts button.on { background:var(--ink); color:#fff; }
-  .opts button.on small { color:#ddd; }
+  header p { margin:0 0 4px; color:#333; }
   main { display:flex; gap:18px; padding:6px 16px 30px; max-width:980px; margin:0 auto; align-items:flex-start; flex-wrap:wrap; }
   .device { width:min(340px, 92vw); background:#2a2a2a; border-radius:22px; padding:14px 12px 8px; flex:0 0 auto; margin:0 auto; }
   .screen { background:var(--paper); aspect-ratio: 1 / 1.86; border-radius:4px; overflow:hidden; display:flex; flex-direction:column; position:relative; }
@@ -28,6 +23,7 @@
   .card h3 { margin:0 0 6px; font-size:15px; }
   .card ul { margin:4px 0 0; padding-left:18px; }
   .card li { margin:2px 0; }
+  .card label { display:block; margin:3px 0; }
   .count { font-size:26px; font-weight:700; }
   .count.over { text-decoration:underline; }
   .tasks { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
@@ -41,56 +37,48 @@
 
   /* inside the reader */
   .status { font-size:10px; display:flex; justify-content:space-between; padding:2px 8px; border-bottom:1px solid var(--pale); color:#333; }
-  .bar { padding:8px 10px; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .bar button { font:inherit; font-weight:400; border:1px solid var(--ink); background:var(--paper); border-radius:4px; padding:2px 8px; cursor:pointer; }
-  .bar.launcher { justify-content:center; font-weight:400; color:#333; }
+  .bar { padding:8px 10px; font-weight:700; }
+  .bar.launcher { text-align:center; font-weight:400; color:#333; }
   .bar.kiwix { border-bottom:3px double var(--ink); }
   .bar.ko { font-family: "Courier New", monospace; font-size:12px; border-bottom:1px dashed var(--ink); font-weight:400; }
   .bar.maps { border-bottom:1px solid var(--ink); font-style:italic; }
   .bar.codex { background:var(--ink); color:#fff; }
-  .bar.codex button { background:var(--ink); color:#fff; border-color:#fff; }
   .via { font-size:11px; background:var(--pale); padding:3px 10px; }
-  .body { flex:1; overflow:auto; padding:8px 10px; }
-  .row { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; text-align:left; background:none; border:0; border-bottom:1px solid var(--pale); padding:11px 2px; font:inherit; color:var(--ink); cursor:pointer; }
-  .row small { display:block; color:#444; font-size:12px; }
-  .row.off { color:var(--mid); cursor:default; }
+  .body { flex:1; overflow:auto; padding:8px 10px; display:flex; flex-direction:column; }
+  .row { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; text-align:left; background:none; border:0; border-bottom:1px solid var(--pale); padding:11px 2px; font:inherit; color:var(--ink); cursor:pointer; flex:0 0 auto; }
   .row i { font-style:normal; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .tile { border:2px solid var(--ink); border-radius:6px; background:none; padding:14px 8px; font:inherit; font-weight:700; text-align:left; cursor:pointer; color:var(--ink); min-height:74px; }
-  .tile small { display:block; font-weight:400; font-size:11px; color:#333; margin-top:3px; }
+  .row em { font-style:normal; font-size:11px; color:#444; white-space:nowrap; }
+  .row.foot { margin-top:auto; border-top:1px solid var(--ink); border-bottom:0; font-weight:600; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .tile { border:2px solid var(--ink); border-radius:6px; background:none; padding:14px 8px; font:inherit; font-weight:700; text-align:left; cursor:pointer; color:var(--ink); min-height:64px; }
   .icons { display:grid; grid-template-columns:repeat(3,1fr); gap:16px 8px; padding-top:30px; }
   .icon { background:none; border:0; font:inherit; font-size:12px; text-align:center; cursor:pointer; color:var(--ink); }
   .icon b { display:block; width:52px; height:52px; margin:0 auto 5px; border:2px solid var(--ink); border-radius:12px; line-height:48px; font-size:22px; }
   .icon.off { color:var(--mid); cursor:default; } .icon.off b { border-color:var(--mid); }
-  .searchbox { display:block; width:100%; text-align:left; border:2px solid var(--ink); border-radius:18px; background:#fff; padding:8px 12px; font:inherit; color:#555; cursor:pointer; margin-bottom:10px; }
-  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 10px; }
-  .chips button { border:1px solid var(--ink); background:#fff; border-radius:12px; padding:4px 10px; font:inherit; cursor:pointer; }
+  .searchbox { display:block; width:100%; border:2px solid var(--ink); border-radius:18px; background:#fff; padding:8px 12px; font:inherit; color:var(--ink); margin-bottom:10px; flex:0 0 auto; }
+  .searchbox:focus { outline:2px solid var(--ink); outline-offset:1px; }
+  input[type=checkbox] { accent-color:#111; }
   .grp { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#444; margin:10px 0 0; }
   .page { font-family: Georgia, "Times New Roman", serif; }
   .page h2 { font-size:19px; margin:4px 0; }
   .src { font-size:12px; color:#333; margin:0 0 8px; font-style:italic; }
-  .fig { border:1px solid var(--ink); height:110px; display:flex; align-items:center; justify-content:center; font-size:12px; color:#444; margin:8px 0; background:repeating-linear-gradient(45deg, transparent 0 9px, #e4e4de 9px 10px); }
-  .sample { border-left:3px solid var(--ink); padding-left:8px; font-size:13px; }
+  .fig { border:1px solid var(--ink); height:150px; display:flex; align-items:center; justify-content:center; font-size:12px; color:#444; margin:8px 0; background:repeating-linear-gradient(45deg, transparent 0 9px, #e4e4de 9px 10px); }
   .note { font-size:12px; background:var(--pale); padding:6px 8px; border-radius:4px; margin:8px 0; }
-  .tabs { display:flex; border-top:2px solid var(--ink); }
-  .tabs button { flex:1; background:none; border:0; border-right:1px solid var(--pale); padding:9px 0; font:inherit; font-size:12px; cursor:pointer; color:var(--ink); }
-  .tabs button.on { background:var(--ink); color:#fff; }
-  .pin { display:flex; gap:8px; margin-bottom:10px; }
-  .pin button { flex:1; border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:6px; padding:10px 6px; font:inherit; font-weight:700; cursor:pointer; }
+  .say { font-size:16px; padding:18px 4px 0; }
+  .say p { margin:0 0 14px; }
+  .say code { font-size:13px; }
+  .two { display:flex; gap:8px; margin-top:auto; }
+  .two button { flex:1; border:2px solid var(--ink); background:none; border-radius:6px; padding:10px 6px; font:inherit; font-weight:700; cursor:pointer; color:var(--ink); }
   svg.map { width:100%; height:auto; display:block; border:1px solid var(--ink); background:#fafaf6; }
-  .mapbtns { display:flex; gap:6px; margin-top:6px; }
-  .mapbtns button { flex:1; border:1px solid var(--ink); background:#fff; border-radius:4px; padding:6px; font:inherit; cursor:pointer; }
   .pager { display:flex; justify-content:space-between; font-size:12px; margin-top:8px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Codex Libre: three ways to use it</h1>
-  <p>A clickable sketch of the reader for each option. Pick an option, pick a task, and count the presses. Grey only, like the screen.</p>
-  <p>Made on 2026-12-23 to choose an interface. Option 2, the small home screen, was chosen, and the design has moved on since. Nothing here opens a real file.</p>
+  <h1>Codex Libre: the home-screen app</h1>
+  <p>A clickable sketch of the reader with the Codex Libre home screen. Pick a task and count the presses. Grey only, like the screen.</p>
+  <p>The app is designed and not yet written. The card builder is written, and the shelves and titles here are its catalog's on 2026-12-26. Nothing here opens a real file.</p>
 </header>
-
-<div class="opts" id="opts"></div>
 
 <main>
   <section class="device">
@@ -105,96 +93,73 @@
   <aside>
     <div class="card">
       <h3>Try a task</h3>
-      <div class="fine">Each starts from the home screen. The goal is five presses or fewer.</div>
+      <div class="fine">Each starts from Home. A press is one tap after Home. Typing is not counted.</div>
       <div class="tasks" id="tasks"></div>
       <div>Presses since Home: <span class="count" id="count">0</span></div>
       <div class="msg" id="msg"></div>
       <table id="score"></table>
-      <details class="fine"><summary>Show the shortest paths</summary><div id="hint"></div></details>
+      <details class="fine"><summary>Show the shortest paths</summary><div>
+        A knots book: Stay alive, then the title = 2.
+        The first aid manual: Stay alive, Medical, then the title = 3.
+        A place on the map: Maps, then the place = 2.
+        Search is as short: tap the box, type a word, tap the title = 2.
+      </div></details>
     </div>
-    <div class="card" id="about"></div>
+    <div class="card">
+      <h3>What this app is</h3>
+      <ul>
+        <li><b>A front door.</b> A small Android app that can be set as the home screen. It holds a list and hands off: books to KOReader, places to Organic Maps, encyclopedia archives to Kiwix. It draws no map and shows no book itself.</li>
+        <li><b>One kind of screen.</b> A tile opens one list. A shelf of six titles or fewer shows them under a heading. A bigger shelf is one row that opens its own list. Nothing goes deeper.</li>
+        <li><b>One search box,</b> on Home. Typing replaces the tiles with matching titles.</li>
+        <li><b>Rows tell you where they go.</b> A row that leaves the app names the app at its right edge. A row is there only if its file is on the card.</li>
+        <li><b>A way out.</b> "All apps" opens the reader's own app list.</li>
+        <li><b>Look up is nearly empty</b> on a card built today. The builder does not fetch the encyclopedia archives, so the card's list has no archive rows. You open those in Kiwix yourself.</li>
+      </ul>
+      <div class="fine" id="stats" style="margin-top:6px"></div>
+    </div>
     <div class="card fine">
+      <h3>When something goes wrong</h3>
+      <label><input type="checkbox" id="nokor"> KOReader is missing. Pick a book to see the message.</label>
+      <label><input type="checkbox" id="nocard"> The card is out. The list can't be read.</label>
       <label><input type="checkbox" id="flash" checked> Flash the screen on each press, as e-ink does</label>
-      <p style="margin:6px 0 0">This is a sketch. Nobody has tried the real apps on the reader yet, so their screens will differ. The sample pages carry no real instructions: on the real card every manual page is the source's own text.</p>
+      <p style="margin:6px 0 0">This is a sketch. Nobody has tried this on the reader yet: whether each app accepts the hand-off, where Back lands, and whether the home screen can be set and set back are all untested. The book pages shown are placeholders. On the real card every book is the source's own file.</p>
     </div>
   </aside>
 </main>
 
 <script>
-// ---------- content ----------
-const TREE = {
-  root:    { t:'Codex Libre', kids:['stay','look','hunt','forage','rebuild','maps'] },
-  stay:    { t:'Stay alive', d:'Water, bleeding, shelter, fire, knots', kids:['water','bleed','shelter','fire','b_knots'] },
-  water:   { t:'Water', kids:['p_purify','p_find'] },
-  bleed:   { t:'Bleeding', kids:['p_tq','p_pressure'] },
-  shelter: { t:'Shelter', kids:['p_shelter'] },
-  fire:    { t:'Fire', kids:['p_fire'] },
-  look:    { t:'Look up', d:'The offline encyclopedia', kids:['a_med','a_wiki','a_books'] },
-  hunt:    { t:'Hunt', d:'Field dressing, trapping', kids:['b_fieldcare'] },
-  forage:  { t:'Forage', d:'Plant and mushroom books', kids:['b_flora','b_chugach','b_mush'] },
-  rebuild: { t:'Rebuild', d:'Crafts, tools, textbooks', kids:['b_lathe'] },
-  maps:    { t:'Maps', d:'Your region, radios off', kids:['m_home','m_region','m_sheets'] },
+// ---------- content: the catalog's sections, shelves and titles ----------
+const SECTIONS = [['stay-alive','Stay alive'],['maps','Maps'],['hunt','Hunt'],['forage','Forage'],['rebuild','Rebuild'],['look-up','Look up']];
+const BOOKS = {"stay-alive":{"Medical":["FAO Primary Animal Health Worker","FEMA Crisis Counseling Guide","Hesperian Where No Doctor 2024","TC4-02.1 First Aid","WHO Essential Medicines List 2025","WHO Psychological First Aid Guide","WHO Surgical Care District Hospital","Where There Is No Dentist FULL","Where There Is No Doctor FULL","Where Women Have No Doctor 2023"],"Survival":["Camp Lore Woodcraft Beard","Compendium Sanitation Technologies Emergencies","DIY Solar Panel Build Guide","Deadfalls and Snares Harding","Disaster Sanitation Planning","Emergency Toilet Guidebook","Emergency Water Purification Guide","FEMA All Hazard Info Sheets","FEMA Are You Ready Guide","FEMA CERT Training Manual","FEMA Flood Damage Guide","FEMA IS240 Leadership Influence","FEMA Nuclear Response 72hr","FEMA P530 Earthquake Safety","FEMA Radiological Emergency Manual","FEMA Wildfire Protection","FM21-10 Field Hygiene Sanitation","FM21-18 Foot Marches","FM21-76 US Army Survival Manual","FM3-05.70 Survival","FM3-06 Urban Operations","FM3-22.9 Rifle Marksmanship M16 M4","FM3-23.35 Combat Training Pistols","FM3-25.26 Map Reading Land Navigation","FM3-97.6 Mountain Operations","FM31-70 Cold Weather Manual","FM4-25.11 First Aid Manual","FM5-103 Survivability","FM5-34 Engineer Field Data","Fox Trapping Harding","Knots Bends Splices Jutsum","Knots Splices Rope Work Verrill","MCRP3-02F USMC Survival","Nuclear War Survival Skills","Solar Electric System Design Operation Installation","Use of Ropes and Tackle","WHO WASH Emergency Risk Management","Water Purification Methods","Wolf Coyote Trapping Harding","Woodcraft and Camping Nessmuk","wilderness-survival-skills"],"Radio":["ARRL ARES Field Resources Manual","ARRL ARES Plan 2025","Baofeng Radio Manual Archer","Baofeng UV-5R Overview K4MSU","Baofeng UV-5R Programming Guide","Baofeng UV-5R Quick Setup","CHIRP Programming Presentation","UV-5R Programming Cheat Sheet","UV-5R Quick Reference Card"],"Navigation":["Celestial Navigation Sextant Intro","Celestial Navigation Short Guide","Weather Explained McPherson","Wind and Weather McAdie"],"Knots and rope":["Knots, Splices and Rope Work","Knots, Bends, Splices","The Use of Ropes and Tackle","Knotting and Splicing Ropes and Cordage","Knots: A Study of Marlinespike Seamanship"]},"hunt":{"Hunting and field care":["Field Care of Harvested Big Game","Save Game Meat: It Is Valuable","Home Tanning of Leather and Small Fur Skins","Conserving Hides: Skinning","Caring for Furs","American Big Game in Its Haunts","Big Game Shooting, volume 1","Big Game Shooting, volume 2","How to Stuff Birds and Animals"]},"forage":{"Plant guides":["An Illustrated Flora of the Pacific States, volume 1","The Wild Flowers of California","Poisonous Plants of Central Idaho","Toadstools, Mushrooms, Fungi, Edible and Poisonous","Useful Wild Plants of the United States and Canada","Principal Poisonous Plants of the Stock Ranges of the Western States","Food Plants of the North American Indians","Studies of American Fungi","Alpine Flora of the Canadian Rocky Mountains","An Illustrated Flora of the Pacific States, volume 2","An Illustrated Flora of the Pacific States, volume 3","An Illustrated Flora of the Pacific States, volume 4","Vascular Plant Identification Guide: Chugach National Forest","Common Plants of the Hemlock-Spruce Forests of Alaska","Range Plant Handbook","Pocket Guide to Alaska Trees","Southwestern Trees"],"Food and water":["Bee Keepers Manual Taylor","Complete Distiller Cooper","Domestic Animals Allen","EPA Emergency Water Disinfection","Experienced Angler Venables","FAO Improved Stove Design","Farm Gardening Cheap Manuring","Favorite Fish and Fishing Henshall","Food Dehydration Drying Manual","Home Pork Making Fulton","Home Vegetable Gardening Rockwell","Kitchen Garden One Acre","Manual of Gardening Bailey","PC Aquaculture Training","PC Beekeeping Manual","PC Crop Production Handbook","PC Intensive Vegetable Gardening","Practical Distillation Alcohol Farm Products","Rainwater Harvesting Guide","Saving Seed Hawaii Guide","Saving Seeds OSU Extension","Secrets Meat Curing Sausage Making","Seed Saving Guide Organic Seed Alliance","Seed Saving Guide Seed Savers","Seed Stewardship Sovereignty Guide","Temperate North America Foraging Guide","Ten Acres Enough Morris","Treatise Brewing Beer Hughes","USDA Beef Slaughtering Cutting Preserving","USDA Canning Storing Produce","USDA Complete Guide Home Canning 2015","USDA Lamb Slaughtering Cutting Preserving","WHO Emergency Water Treatment","War Gardens Pocket Guide","Washington State Foraging Guide"],"Herbal medicine":["Complete Herbal Culpeper","Complete Herbalist 1897","Herbal Simples Modern Cures","WHO Monographs Medicinal Plants Vol1","WHO Monographs Medicinal Plants Vol4"]},"rebuild":{"Government and learning":["Robert's Rules of Order Revised","The Government Class Book","The United States Constitution","The United States Bill of Rights","The Federalist Papers","Government in the United States, National, State and Local","McGuffey's Eclectic Primer","McGuffey's First Eclectic Reader","McGuffey's Second Eclectic Reader","McGuffey's Third Eclectic Reader","McGuffey's Fourth Eclectic Reader","McGuffey's Fifth Eclectic Reader","McGuffey's Sixth Eclectic Reader"],"Making and trades":["Henley's Twentieth Century Formulas, Recipes and Processes","Machinery's Handbook, 6th edition","Basic Electricity, NAVPERS 10622","How to Make Electrical Machines","The Watchmakers' Hand Book","Elementary Lathe Practice","TM 10-440 The Blacksmith and the Welder","The Art of Paper-Making","A Text-book of Paper-making","Glass Manufacture","Glass and Glass Manufacture","The History of Ink","The Art & Practice of Typography","Concrete Construction: Methods and Costs","Concrete Construction for the Home and the Farm","Bureau of Standards Circular 106 (lime)","Bureau of Standards Circular 150"],"Power":["DOE Small Wind Guidebook","FAO Biogas Training Manual","NREL Off Grid Solar Installation Maintenance","Solar Cooker Guide"],"Sanitation":["CDC Emergency Hygiene Guidelines","Composting Toilet Construction","FM3-34.5 Environmental Considerations","Humanure Composting Toilet Manual","Sanitation Hygiene Guide","WASH Emergency Guidelines"],"Mechanical":["Cotton Weaving Designing","Handbook Soap Manufacture","Micro Hydro Power Guide","Practical Mechanics","Textbook of Tanning Procter","Valuable Curious Arts Experiments"],"Construction":["Carpentry Woodwork Foster","FEMA P320 Building Safe Room","FEMA P361 Safe Rooms","Plank Frame Barn Construction Shawver","Science of Brickmaking Harris","Shelter Construction Techniques","Small House Construction Walsh","USDA Building with Logs","Woodwork Joints Fairham","Woodworking Beginners Wheeler"],"Metalworking":["Forge Work Ilgen","How to Make Pottery White","Pottery Artists Craftsmen Cox","Practical Forging Art Smithing Googerty","Working in Metals Sleffel"]},"look-up":{"Rights and sources":["The collection's licence page"]}};
+const MAPS = ['The whole map', 'Half Dome, Yosemite National Park'];
+const APP = { ko:'KOReader', maps:'Organic Maps', kiwix:'Kiwix' };
+const TASKS = {
+  knots:{ t:'Open a knots book', title:'Knots, Splices and Rope Work', goal:3 },
+  aid:{ t:'Open the first aid manual', title:'TC4-02.1 First Aid', goal:3 },
+  place:{ t:'Find a place on the map', title:'Half Dome, Yosemite National Park', goal:2 },
 };
-const LEAF = {
-  p_purify:{ t:'Purify water' }, p_find:{ t:'Find water' },
-  p_tq:{ t:'Apply a tourniquet' }, p_pressure:{ t:'Pressure and packing' },
-  p_shelter:{ t:'Build a shelter' }, p_fire:{ t:'Start a fire' },
-  a_med:{ t:'Wikipedia: medicine', s:'1.0 GB' },
-  a_wiki:{ t:'Wikipedia: every article, no pictures', s:'49 GB' },
-  a_books:{ t:'Wikibooks', s:'3.3 GB' },
-  b_knots:{ t:'Knots, Splices and Rope Work', s:'Verrill, 1917', f:'survival' },
-  b_fieldcare:{ t:'Field Care of Harvested Big Game', s:'New Mexico State University', f:'hunt' },
-  b_flora:{ t:'An Illustrated Flora of the Pacific States', s:'Abrams, volume 1', f:'forage' },
-  b_chugach:{ t:'Plant identification guide: Chugach National Forest', s:'Alaska', f:'forage' },
-  b_mush:{ t:'Toadstools, Mushrooms, Fungi', s:'McIlvaine', f:'forage' },
-  b_lathe:{ t:'Elementary Lathe Practice', s:'Palmateer, 1917', f:'rebuild' },
-  m_home:{ t:'Home area', s:'your bookmark' },
-  m_region:{ t:'Whole region', s:'western US, western Canada, Alaska' },
-  m_sheets:{ t:'Official USGS sheets', s:'add-on, as grey pages' },
-};
-const ARTICLES = { a_med:['Tourniquet','Waterborne diseases','Hypothermia','Bone fracture'], a_wiki:['Water purification','Knot','Mesquite'], a_books:['First Aid','Cookbook'] };
-const SEARCH = {
-  tourniquet:{ manual:['p_tq','p_pressure'], ency:['Tourniquet','Emergency bleeding control'], maps:[] },
-  water:{ manual:['p_purify','p_find'], ency:['Water purification','Waterborne diseases'], maps:[] },
-  home:{ manual:[], ency:[], maps:['m_home'] },
-};
-const TASKS = { purify:{ t:'Purify water', leaf:'p_purify' }, tq:{ t:'Apply a tourniquet', leaf:'p_tq' }, map:{ t:'Home map', leaf:'m_home' } };
-const OPT = {
-  1:{ name:'Option 1', tag:'No new app', home:'launcher',
-      about:['<b>What we build:</b> a build script, and one small archive of our own that holds the index and the manuals.',
-             '<b>What you install:</b> three existing apps, the normal way: Kiwix, Organic Maps, KOReader.',
-             '<b>How it feels:</b> three apps with three looks. The index can tell you where a book or map is. It can\'t open it for you.',
-             '<b>Search:</b> one archive at a time. Maps are searched in the map app.',
-             '<b>Cost:</b> the least new code.'],
-      hint:'Purify water: Kiwix, Codex Libre index, Stay alive, Water, Purify water = 5. Tourniquet = 5. Home map: Organic Maps, Bookmarks, Home area = 3. Kiwix may reopen where you left it, which would save presses. Not tested.' },
-  2:{ name:'Option 2', tag:'Small home-screen app', home:'home',
-      about:['<b>What we build:</b> everything in option 1, plus one small Android app that becomes the home screen.',
-             '<b>What it does:</b> shows the subject tree and one search box, then opens the right app at the right page, book or place.',
-             '<b>How it feels:</b> one front door. Behind it you still see three apps with three looks.',
-             '<b>Search:</b> one box for manuals, book titles and map bookmarks. Wikipedia is still searched inside Kiwix.',
-             '<b>Cost:</b> an app to write and keep working. Builders install it by hand. Whether each app accepts "open at this spot" is believed, not tested.'],
-      hint:'Purify water: Stay alive, Water, Purify water = 3. Tourniquet = 3. Home map: Maps, Home area = 2.' },
-  3:{ name:'Option 3', tag:'One full app', home:'home',
-      about:['<b>What we build:</b> one app that reads the manuals, the encyclopedia, the books and the maps itself.',
-             '<b>How it feels:</b> one look everywhere. Pages link straight to an encyclopedia article or a place on the map.',
-             '<b>Search:</b> one box across everything.',
-             '<b>Cost:</b> months. We would rebuild map drawing, archive reading and book reading that three projects already maintain.'],
-      hint:'Purify water: Water (pinned), Purify water = 2. Tourniquet: Bleeding (pinned), Apply a tourniquet = 2. Home map: Maps tab = 1.' },
-};
+
+// One flat list of everything a row can open.
+const ITEMS = [];
+for (const [sec] of SECTIONS) {
+  if (sec === 'maps') MAPS.forEach(t => ITEMS.push({ t, sec, shelf:'Maps', app:'maps' }));
+  for (const shelf of Object.keys(BOOKS[sec] || {})) BOOKS[sec][shelf].forEach(t => ITEMS.push({ t, sec, shelf, app:'ko' }));
+}
+ITEMS.forEach((it, i) => { it.i = i; });
+const SHELF_MAX = 6, HIT_MAX = 30;
 
 // ---------- state ----------
-let opt = 1, cur = OPT[1].home, hist = [], presses = 0, task = 'purify', done = false;
-const best = { 1:{}, 2:{}, 3:{} };
+let cur = 'home', hist = [], presses = 0, task = 'knots', done = false, q = '';
+const best = {};
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const kind = id => ({ p:'page', a:'archive', b:'book', m:'map' })[id[0]];
-const label = id => (TREE[id] || LEAF[id]).t;
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const secTitle = id => SECTIONS.find(s => s[0] === id)[1];
 
 // ---------- small builders ----------
-const row = (text, go, sub) => `<button class="row" data-go="${go}"><span>${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><i>&rsaquo;</i></button>`;
-const off = (text, sub) => `<div class="row off"><span>${esc(text)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></div>`;
-const leafRow = (id, go) => row(LEAF[id].t, go || 'leaf:' + id, LEAF[id].s);
-const chips = () => `<div class="chips">${Object.keys(SEARCH).map(q => `<button data-go="results:${q}">${q}</button>`).join('')}</div>`;
+const itemRow = it => `<button class="row" data-go="leaf:${it.i}"><span>${esc(it.t)}</span><em>${APP[it.app]}</em></button>`;
+const deeper = (text, go) => `<button class="row" data-go="${go}"><span>${esc(text)}</span><i>&rsaquo;</i></button>`;
+const allApps = `<button class="row foot" data-go="apps"><span>All apps</span></button>`;
 
 function mapSvg(title) {
   let rings = '';
@@ -207,157 +172,115 @@ function mapSvg(title) {
     <path d="M0 60 L120 95 L200 70 L320 110" fill="none" stroke="#111" stroke-width="3"/><path d="M0 60 L120 95 L200 70 L320 110" fill="none" stroke="#fafaf6" stroke-width="1.2"/>
     <text x="126" y="98" font-size="10" font-family="Georgia,serif">2,410</text>
     <text x="196" y="190" font-size="9" font-style="italic" font-family="Georgia,serif">creek</text>
-    <rect x="6" y="6" width="150" height="18" fill="#fafaf6" stroke="#111"/><text x="11" y="19" font-size="11" font-family="Arial,sans-serif">${esc(title)}</text>
+    <rect x="6" y="6" width="200" height="18" fill="#fafaf6" stroke="#111"/><text x="11" y="19" font-size="11" font-family="Arial,sans-serif">${esc(title)}</text>
   </svg>`;
 }
+const bookView = it => `<article class="page"><h2>${esc(it.t)}</h2><p class="src">${esc(secTitle(it.sec))}, ${esc(it.shelf)}</p>
+  <div class="fig">a page of the book, as its publisher made it</div>
+  <div class="pager"><span>&lsaquo; page</span><span>where you left it</span><span>page &rsaquo;</span></div></article>`;
 
-// ---------- leaf views ----------
-function pageView(id) {
-  const see = opt === 3
-    ? `<div class="grp">See also</div>${row('Waterborne diseases', 'article:Waterborne diseases', 'encyclopedia')}${row('Home area', 'leaf:m_home', 'map')}`
-    : `<div class="note">To look something up, open the Wikipedia archive in Kiwix and search there.</div>`;
-  return `<article class="page"><h2>${esc(LEAF[id].t)}</h2>
-    <p class="src">From a named field manual, word for word.</p>
-    <div class="fig">the manual's own drawing</div>
-    <p class="sample">Sample page. On the real card this is the manual's own chapter, with its own drawings. Nothing is rewritten or summarized by a machine.</p>
-    <div class="pager"><span>&lsaquo; previous</span><span>next &rsaquo;</span></div></article>${see}`;
+// ---------- the list screens ----------
+function tiles() {
+  return `<div class="grid">${SECTIONS.map(([id, t]) => `<button class="tile" data-go="sec:${id}">${esc(t)}</button>`).join('')}</div>`;
 }
-function archiveView(id) {
-  return `<div class="searchbox" style="cursor:default">Search this archive</div>
-    ${ARTICLES[id].map(a => row(a, 'article:' + a)).join('')}${off('and many thousands more')}`;
-}
-function articleView(name) {
-  return `<article class="page"><h2>${esc(name)}</h2><p class="src">From the offline encyclopedia.</p>
-    <p class="sample">Sample article. On the real card this is the encyclopedia's own text.</p></article>`;
-}
-function bookView(id) {
-  return `<article class="page"><h2>${esc(LEAF[id].t)}</h2><p class="src">${esc(LEAF[id].s || '')}</p>
-    <div class="fig" style="height:150px">a page of the book, with its line drawings</div>
-    <div class="pager"><span>&lsaquo; page</span><span>12 of 200</span><span>page &rsaquo;</span></div></article>`;
-}
-function mapView(id) {
-  if (id === 'm_sheets') return `<article class="page"><h2>Official USGS sheets</h2><p class="src">Grey pages, one sheet at a time.</p>${mapSvg('Sheet: home quadrangle')}
-    <div class="mapbtns"><button data-noop>&uarr; N</button><button data-noop>&darr; S</button><button data-noop>&larr; W</button><button data-noop>&rarr; E</button></div></article>`;
-  const bm = opt === 1 ? `<div class="mapbtns"><button data-go="bookmarks">Bookmarks</button><button data-noop>Search</button></div>` : '';
-  return `${mapSvg(LEAF[id].t)}${bm}<div class="note">No position dot. The reader has no GPS that we could find, so you find yourself on the map by the ground.</div>`;
-}
-function leafView(id) {
-  const k = kind(id);
-  if (k === 'page') return pageView(id);
-  if (k === 'archive') return archiveView(id);
-  if (k === 'book') return bookView(id);
-  return mapView(id);
-}
-const appOf = id => kind(id) === 'book' || id === 'm_sheets' ? 'ko' : kind(id) === 'map' ? 'maps' : 'kiwix';
-const APPNAME = { kiwix:'Kiwix', ko:'KOReader', maps:'Organic Maps', codex:'Codex Libre', launcher:'' };
-
-// ---------- screens ----------
-function treeRows(node) {
-  return TREE[node].kids.map(k => {
-    if (TREE[k]) return row(TREE[k].t, 'tree:' + k, TREE[k].d);
-    if (opt === 1 && kind(k) !== 'page') return leafRow(k, 'pointer:' + k);
-    return leafRow(k);
-  }).join('');
-}
-function results(q) {
-  const r = SEARCH[q]; let h = `<div class="searchbox" style="cursor:default">${esc(q)}</div>`;
-  if (opt === 1) {
-    h += `<div class="grp">In the Codex Libre index</div>` + (r.manual.length ? r.manual.map(id => leafRow(id)).join('') : off('Nothing in the manuals'));
-    h += `<div class="note">This searched the index only. For Wikipedia, open that archive from the Kiwix library and search again. For a place, search in the map app.</div>`;
-  } else {
-    if (r.manual.length) h += `<div class="grp">Manuals</div>` + r.manual.map(id => leafRow(id)).join('');
-    if (r.maps.length) h += `<div class="grp">Maps</div>` + r.maps.map(id => leafRow(id)).join('');
-    if (opt === 3 && r.ency.length) h += `<div class="grp">Encyclopedia</div>` + r.ency.map(a => row(a, 'article:' + a)).join('');
-    if (opt === 2) h += `<div class="grp">Encyclopedia</div>` + row(`Search Wikipedia for "${q}" in Kiwix`, 'leaf:a_med');
+function hits() {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return tiles();
+  const found = ITEMS.filter(it => words.every(w => it.t.toLowerCase().includes(w)));
+  if (!found.length) return `<div class="note">No title on the card matches.</div>`;
+  let h = '', shown = 0;
+  for (const [id, t] of SECTIONS) {
+    const rows = found.filter(it => it.sec === id).slice(0, HIT_MAX - shown);
+    if (!rows.length) continue;
+    h += `<div class="grp">${esc(t)}</div>` + rows.map(itemRow).join('');
+    shown += rows.length;
   }
+  if (found.length > shown) h += `<div class="note">${found.length - shown} more. Type another word.</div>`;
   return h;
 }
+function sectionBody(sec) {
+  if (sec === 'maps') return `<div class="note">No position dot. This reader has no GPS.</div>` + ITEMS.filter(it => it.sec === 'maps').map(itemRow).join('');
+  const names = Object.keys(BOOKS[sec] || {});
+  const small = names.filter(n => BOOKS[sec][n].length <= SHELF_MAX), big = names.filter(n => BOOKS[sec][n].length > SHELF_MAX);
+  let h = small.map(n => `<div class="grp">${esc(n)}</div>` + ITEMS.filter(it => it.sec === sec && it.shelf === n).map(itemRow).join('')).join('');
+  if (big.length) h += `<div class="grp">Shelves</div>` + big.map(n => deeper(`${n} (${BOOKS[sec][n].length})`, `shelf:${sec}|${names.indexOf(n)}`)).join('');
+  return h || `<div class="note">Nothing on this card.</div>`;
+}
+
+// ---------- screens ----------
+const unreadable = { app:'codex', title:'Codex Libre', body:`<div class="say"><p><b>Codex Libre can't read the card's list.</b></p><p>Is the card in?</p>
+  <p>Your books, archives and maps are still on the card.</p></div>${allApps}` };
 
 function screen(id) {
   const [v, arg] = id.split(/:(.*)/s);
-  // Option 1: the reader's own home screen and three separate apps
-  if (v === 'launcher') return { app:'launcher', title:'Home screen', body:`<div class="icons">
-      <button class="icon" data-go="kiwixlib"><b>K</b>Kiwix</button>
-      <button class="icon" data-go="leaf:m_region"><b>M</b>Organic Maps</button>
-      <button class="icon" data-go="ko"><b>R</b>KOReader</button>
-      <div class="icon off"><b>&middot;</b>Library</div><div class="icon off"><b>&middot;</b>Settings</div><div class="icon off"><b>&middot;</b>Store</div></div>` };
-  if (v === 'kiwixlib') return { app:'kiwix', title:'Kiwix: your archives', body: row('Codex Libre index', 'tree:root', 'ours: the subject tree and the manuals') + ['a_med','a_wiki','a_books'].map(a => leafRow(a)).join('') };
-  if (v === 'ko') return { app:'ko', title:'KOReader / card', body: ['survival','hunt','forage','rebuild'].map(f => row('books/' + f + '/', 'kofolder:' + f)).join('') + row('sheets/', 'leaf:m_sheets', 'official map sheets') };
-  if (v === 'kofolder') return { app:'ko', title:'KOReader / books/' + arg, body: Object.keys(LEAF).filter(k => LEAF[k].f === arg).map(k => leafRow(k)).join('') + off('more titles in the real build') };
-  if (v === 'bookmarks') return { app:'maps', title:'Organic Maps: bookmarks', body: leafRow('m_home') + leafRow('m_region') };
-  if (v === 'pointer') {
-    const k = kind(arg), where = k === 'archive' ? `Go back to the Kiwix library and open <b>${esc(LEAF[arg].t)}</b>.`
-      : arg === 'm_sheets' ? 'Press Home, open <b>KOReader</b>, then <b>sheets/</b>.'
-      : k === 'book' ? `Press Home, open <b>KOReader</b>, then <b>books/${LEAF[arg].f}/</b>.`
-      : 'Press Home, open <b>Organic Maps</b>, then <b>Bookmarks</b>.';
-    return { app:'kiwix', title:'Codex Libre index', search:true, body:`<article class="page"><h2>${esc(LEAF[arg].t)}</h2><p class="src">${esc(LEAF[arg].s || '')}</p>
-      <div class="note">This lives in another app. The index can't open it for you.</div><p>${where}</p></article>` };
+  if (v === 'apps') return { app:'launcher', title:"The reader's own app list", body:`<div class="icons">
+      <button class="icon" data-go="home"><b>C</b>Codex Libre</button>
+      <button class="icon" data-go="app:kiwix"><b>K</b>Kiwix</button>
+      <button class="icon" data-go="app:maps"><b>M</b>Organic Maps</button>
+      <button class="icon" data-go="app:ko"><b>R</b>KOReader</button>
+      <div class="icon off"><b>&middot;</b>Library</div><div class="icon off"><b>&middot;</b>Settings</div></div>` };
+  if (v === 'app') return { app:arg, title:APP[arg], body:(arg === 'maps' ? mapSvg('The whole map') : '') +
+      `<div class="note">${APP[arg]}, opened by you from the reader's own list. Home returns to Codex Libre.</div>` };
+  if ($('#nocard').checked) return unreadable;
+  if (v === 'home') return { app:'codex', title:'Codex Libre', body:`<input class="searchbox" id="q" type="text" placeholder="Search titles" autocomplete="off" value="${esc(q)}">
+      <div id="hits">${hits()}</div>${allApps}` };
+  if (v === 'sec') return { app:'codex', title:secTitle(arg), body:sectionBody(arg) };
+  if (v === 'shelf') {
+    const [sec, k] = arg.split('|'), name = Object.keys(BOOKS[sec])[+k];
+    return { app:'codex', title:name, body:ITEMS.filter(it => it.sec === sec && it.shelf === name).map(itemRow).join('') };
   }
-  // Shared: the subject tree
-  if (v === 'tree') {
-    if (opt === 1) return { app:'kiwix', title: arg === 'root' ? 'Codex Libre index' : TREE[arg].t, search:true, body: treeRows(arg) };
-    return { app:'codex', title: TREE[arg].t, tabs: opt === 3, body: treeRows(arg) };
-  }
-  // Options 2 and 3: our own home
-  if (v === 'home') {
-    const tiles = `<div class="grid">${TREE.root.kids.map(k => `<button class="tile" data-go="tree:${k}">${esc(TREE[k].t)}<small>${esc(TREE[k].d)}</small></button>`).join('')}</div>`;
-    const sb = `<button class="searchbox" data-go="search">Search everything on the card</button>`;
-    if (opt === 2) return { app:'codex', title:'Codex Libre', body: `<button class="searchbox" data-go="search">Search manuals, books and maps</button>` + tiles };
-    return { app:'codex', title:'Codex Libre', tabs:true, tab:'home', body: sb + `<div class="pin"><button data-go="tree:bleed">Bleeding</button><button data-go="tree:water">Water</button></div>` + tiles };
-  }
-  if (v === 'shelf') return { app:'codex', title:'Shelf', tabs:true, tab:'shelf', body: Object.keys(LEAF).filter(k => kind(k) === 'book').map(k => leafRow(k)).join('') + off('more titles in the real build') };
-  if (v === 'search') return { app: opt === 1 ? 'kiwix' : 'codex', title: opt === 1 ? 'Search the index' : 'Search', tabs: opt === 3, tab:'search',
-      body:`<div class="searchbox" style="cursor:default">Type a word</div><div class="fine">Typing isn't mocked. Tap one:</div>${chips()}` };
-  if (v === 'results') return { app: opt === 1 ? 'kiwix' : 'codex', title:'Results', tabs: opt === 3, tab:'search', body: results(arg) };
-  if (v === 'article') return { app: opt === 3 ? 'codex' : 'kiwix', title: opt === 3 ? 'Encyclopedia' : 'Kiwix', tabs: opt === 3, via: opt === 2, body: articleView(arg) };
   if (v === 'leaf') {
-    const a = opt === 3 ? 'codex' : appOf(arg);
-    const title = opt === 3 ? ({ page:'Manual', archive:'Encyclopedia', book:'Shelf', map:'Maps' })[kind(arg)] : APPNAME[a] + (a === 'kiwix' && kind(arg) === 'archive' ? ': ' + LEAF[arg].t : '');
-    return { app:a, title, tabs: opt === 3, tab: opt === 3 && arg === 'm_home' ? 'maps' : '', via: opt === 2, search: opt === 1 && kind(arg) === 'page', body: leafView(arg) };
+    const it = ITEMS[+arg];
+    if (it.app === 'ko' && $('#nokor').checked) return { app:'codex', title:'Codex Libre', failed:true, body:`<div class="say"><p>Could not open<br><b>"${esc(it.t)}"</b><br>in KOReader.</p>
+        <p>Open KOReader yourself. The file is on the card:<br><code>books/${it.sec}/${slug(it.shelf)}/</code></p></div>
+        <div class="two"><button data-back>Back</button><button data-go="apps">All apps</button></div>` };
+    return { app:it.app, title:APP[it.app], via:true, body:it.app === 'ko' ? bookView(it) : mapSvg(it.t) };
   }
-  return { app:'launcher', title:'?', body:'' };
+  return unreadable;
 }
 
 // ---------- render ----------
+function side() {
+  $('#count').textContent = presses; $('#mini').textContent = presses;
+  $('#count').className = 'count' + (presses > TASKS[task].goal ? ' over' : '');
+  $('#score').innerHTML = `<tr><th>Task</th><th>Goal</th><th>Your fewest</th></tr>` +
+    Object.keys(TASKS).map(t => `<tr><td>${TASKS[t].t}</td><td>${TASKS[t].goal}</td><td>${best[t] === undefined ? '&middot;' : best[t]}</td></tr>`).join('');
+  $('#tasks').innerHTML = Object.keys(TASKS).map(t => `<button data-task="${t}" class="${t === task ? 'on' : ''}">${TASKS[t].t}</button>`).join('');
+}
 function render() {
   const s = screen(cur);
-  const tabs = s.tabs ? `<div class="tabs">${[['home','Home','home'],['search','Search','search'],['maps','Maps','leaf:m_home'],['shelf','Shelf','shelf']]
-      .map(([k, t, go]) => `<button data-go="${go}" data-tab class="${s.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>` : '';
   $('#screen').innerHTML = `<div class="status"><span>airplane mode</span><span>battery 82%</span></div>
-    <div class="bar ${s.app}"><span>${esc(s.title)}</span>${s.search ? '<button data-go="search">Search</button>' : ''}</div>
+    <div class="bar ${s.app}">${esc(s.title)}</div>
     ${s.via ? '<div class="via">Opened by Codex Libre. Back returns to it.</div>' : ''}
-    <div class="body">${s.body}</div>${tabs}`;
-  $('#count').textContent = presses; $('#mini').textContent = presses;
-  $('#count').className = 'count' + (presses > 5 ? ' over' : '');
-  if (!done && cur === 'leaf:' + TASKS[task].leaf) {
+    <div class="body">${s.body}</div>`;
+  const goal = ITEMS.find(it => it.t === TASKS[task].title);
+  if (!done && !s.failed && s.via && cur === 'leaf:' + goal.i) {
     done = true;
-    const b = best[opt][task];
-    if (b === undefined || presses < b) best[opt][task] = presses;
-    $('#msg').textContent = `Reached "${TASKS[task].t}" in ${presses} ${presses === 1 ? 'press' : 'presses'}` + (presses > 5 ? '. Over five.' : '.');
+    if (best[task] === undefined || presses < best[task]) best[task] = presses;
+    $('#msg').textContent = `Reached "${TASKS[task].title}" in ${presses} ${presses === 1 ? 'press' : 'presses'}` + (presses > TASKS[task].goal ? `. Over the goal of ${TASKS[task].goal}.` : '.');
   }
-  $('#score').innerHTML = `<tr><th>Fewest presses so far</th>${[1,2,3].map(o => `<th>Option ${o}</th>`).join('')}</tr>` +
-    Object.keys(TASKS).map(t => `<tr><td>${TASKS[t].t}</td>${[1,2,3].map(o => `<td>${best[o][t] === undefined ? '&middot;' : best[o][t]}</td>`).join('')}</tr>`).join('');
-  $('#opts').innerHTML = [1,2,3].map(o => `<button data-opt="${o}" class="${o === opt ? 'on' : ''}">${OPT[o].name}<small>${OPT[o].tag}</small></button>`).join('');
-  $('#tasks').innerHTML = Object.keys(TASKS).map(t => `<button data-task="${t}" class="${t === task ? 'on' : ''}">${TASKS[t].t}</button>`).join('');
-  $('#about').innerHTML = `<h3>${OPT[opt].name}: ${OPT[opt].tag}</h3><ul>${OPT[opt].about.map(a => `<li>${a}</li>`).join('')}</ul>`;
-  $('#hint').textContent = OPT[opt].hint;
+  side();
 }
 function flash() {
   if (!$('#flash').checked) return;
   const s = $('#screen'); s.classList.add('flash'); setTimeout(() => s.classList.remove('flash'), 90);
 }
-function goHome() { cur = OPT[opt].home; hist = []; presses = 0; done = false; $('#msg').textContent = ''; flash(); render(); }
+function goHome() { cur = 'home'; hist = []; presses = 0; done = false; q = ''; $('#msg').textContent = ''; flash(); render(); }
 function go(id) { hist.push(cur); cur = id; presses++; flash(); render(); }
+function back() { if (!hist.length) return; cur = hist.pop(); presses++; flash(); render(); }
 
 $('#screen').addEventListener('click', e => {
-  const b = e.target.closest('[data-go],[data-noop]'); if (!b) return;
-  if (b.hasAttribute('data-noop')) { presses++; flash(); render(); return; }
-  go(b.getAttribute('data-go'));
+  if (e.target.closest('[data-back]')) return back();
+  const b = e.target.closest('[data-go]'); if (b) go(b.getAttribute('data-go'));
 });
-$('#back').addEventListener('click', () => { if (!hist.length) return; cur = hist.pop(); presses++; flash(); render(); });
+// Tapping the search box is a press. Typing is not.
+$('#screen').addEventListener('focusin', e => { if (e.target.id === 'q') { presses++; side(); } });
+$('#screen').addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; $('#hits').innerHTML = hits(); } });
+$('#back').addEventListener('click', back);
 $('#home').addEventListener('click', goHome);
-$('#opts').addEventListener('click', e => { const b = e.target.closest('[data-opt]'); if (!b) return; opt = +b.dataset.opt; goHome(); });
+$('#nocard').addEventListener('change', goHome);
 $('#tasks').addEventListener('click', e => { const b = e.target.closest('[data-task]'); if (!b) return; task = b.dataset.task; goHome(); });
+$('#stats').textContent = `${ITEMS.filter(it => it.app === 'ko').length} titles on ${SECTIONS.reduce((n, [id]) => n + Object.keys(BOOKS[id] || {}).length, 0)} shelves, as the catalog lists them. A card holds the ones its build fetched.`;
 render();
 </script>
 </body>

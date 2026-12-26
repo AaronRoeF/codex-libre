@@ -464,3 +464,10 @@ ran against the real catalog for this entry.
 its first try. GitHub's newest Ubuntu image offers no Python 3.9, so the
 3.9 leg could not start. That leg now runs on Ubuntu 24.04, which still
 has 3.9. Entry 9 had said this check had never run. Now it has.
+
+**The sketch, same day.** The sketch in the repo now shows one
+interface: the home-screen app we chose, as the design stands. It has
+one search box, one kind of list, and the two screens for when a
+hand-off fails or the card's list can't be read. Its shelves and titles
+are the catalog's. The three-option version from entry 8 is in the
+repo's history, at the tag `v0.3.2`.

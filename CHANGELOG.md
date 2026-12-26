@@ -22,3 +22,6 @@
 ## [2026-12-26] — v0.3.2 — The interface sketch is a live page, with a small front page for the site.
 - Source commit: d9b4938
 
+## [2026-12-26] — v0.3.3 — The clickable sketch shows one interface, the home-screen app we chose, on the catalog's own shelves and titles
+- Source commit: 61a4af9
+
