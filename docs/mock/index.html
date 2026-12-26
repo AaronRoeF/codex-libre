@@ -109,7 +109,7 @@
       <h3>What this app is</h3>
       <ul>
         <li><b>A front door.</b> A small Android app that can be set as the home screen. It holds a list and hands off: books to KOReader, places to Organic Maps, encyclopedia archives to Kiwix. It draws no map and shows no book itself.</li>
-        <li><b>One kind of screen.</b> A tile opens one list. A shelf of six titles or fewer shows them under a heading. A bigger shelf is one row that opens its own list. Nothing goes deeper.</li>
+        <li><b>One kind of screen.</b> A tile opens one list. Big shelves come first, each as one row that opens its own list. A shelf of six titles or fewer shows them under a heading. A section with one shelf opens straight to its titles. Nothing goes deeper.</li>
         <li><b>One search box,</b> on Home. Typing replaces the tiles with matching titles.</li>
         <li><b>Rows tell you where they go.</b> A row that leaves the app names the app at its right edge. A row is there only if its file is on the card.</li>
         <li><b>A way out.</b> "All apps" opens the reader's own app list.</li>
@@ -202,8 +202,10 @@ function sectionBody(sec) {
   if (sec === 'maps') return `<div class="note">No position dot. This reader has no GPS.</div>` + ITEMS.filter(it => it.sec === 'maps').map(itemRow).join('');
   const names = Object.keys(BOOKS[sec] || {});
   const small = names.filter(n => BOOKS[sec][n].length <= SHELF_MAX), big = names.filter(n => BOOKS[sec][n].length > SHELF_MAX);
-  let h = small.map(n => `<div class="grp">${esc(n)}</div>` + ITEMS.filter(it => it.sec === sec && it.shelf === n).map(itemRow).join('')).join('');
-  if (big.length) h += `<div class="grp">Shelves</div>` + big.map(n => deeper(`${n} (${BOOKS[sec][n].length})`, `shelf:${sec}|${names.indexOf(n)}`)).join('');
+  const titles = n => `<div class="grp">${esc(n)}</div>` + ITEMS.filter(it => it.sec === sec && it.shelf === n).map(itemRow).join('');
+  if (names.length === 1) return titles(names[0]);   // one shelf: straight to its titles
+  let h = big.length ? `<div class="grp">Shelves</div>` + big.map(n => deeper(`${n} (${BOOKS[sec][n].length})`, `shelf:${sec}|${names.indexOf(n)}`)).join('') : '';
+  h += small.map(titles).join('');   // big shelves first, then the short ones in full
   return h || `<div class="note">Nothing on this card.</div>`;
 }
 

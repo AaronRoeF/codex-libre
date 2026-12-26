@@ -471,3 +471,8 @@ one search box, one kind of list, and the two screens for when a
 hand-off fails or the card's list can't be read. Its shelves and titles
 are the catalog's. The three-option version from entry 8 is in the
 repo's history, at the tag `v0.3.2`.
+
+Trying it on the real shelves changed two rules. Big shelves now come
+first in a section, so Medical is on the first screen of Stay alive. A
+section with one shelf opens straight to its titles, so the
+field-dressing guide is two presses from Home and no longer three.

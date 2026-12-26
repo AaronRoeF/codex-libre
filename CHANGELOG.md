@@ -25,3 +25,6 @@
 ## [2026-12-26] — v0.3.3 — The clickable sketch shows one interface, the home-screen app we chose, on the catalog's own shelves and titles
 - Source commit: 61a4af9
 
+## [2026-12-26] — v0.3.4 — In the sketch, big shelves come first and a section with one shelf opens straight to its titles
+- Source commit: 06fca34
+
