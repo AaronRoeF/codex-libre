@@ -19,3 +19,6 @@
 ## [2026-12-26] — v0.3.1 — The Python 3.9 test leg runs on Ubuntu 24.04, because GitHub's newest image has no 3.9.
 - Source commit: b06b134
 
+## [2026-12-26] — v0.3.2 — The interface sketch is a live page, with a small front page for the site.
+- Source commit: d9b4938
+

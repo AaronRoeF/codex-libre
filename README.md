@@ -100,11 +100,12 @@ YOUR COMPUTER                        THE READER (airplane mode)
 We haven't run these apps on the reference device yet. The first device
 tests are listed in the [build log](BUILD-LOG.md).
 
-**Try the interface.** [docs/mock/index.html](docs/mock/index.html) is a
-clickable sketch of the three interfaces we weighed. It is one file with
-no network calls. Download it and open it in a browser. Option 2, the
-small home screen, is the one we chose. The sketch dates from 2026-12-23
-and the design has moved on since.
+**Try the interface.** A clickable sketch of the three interfaces we
+weighed is live at
+[AaronRoeF.github.io/codex-libre/mock/](https://AaronRoeF.github.io/codex-libre/mock/).
+Option 2, the small home screen, is the one we chose. The sketch dates
+from 2026-12-23 and the design has moved on since. It is one file with no
+network calls, at [docs/mock/index.html](docs/mock/index.html).
 
 ### Build one by hand today
 
