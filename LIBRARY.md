@@ -215,17 +215,42 @@ Our additions. Checked 2026-12-16 and 2026-12-17.
 | *The Watchmakers' Hand Book*, Saunier, 1892 | [PG 76850](https://www.gutenberg.org/ebooks/76850) | 21.2 MB | public domain in the USA |
 | *Elementary Lathe Practice*, Palmateer, 1917 | [PG 76925](https://www.gutenberg.org/ebooks/76925) | 3.7 MB | public domain in the USA |
 | TM 10-440 *The Blacksmith and the Welder*, US War Department, 1941 | [IA](https://archive.org/details/TM10-440) | 31.1 MB | public-domain mark; federal work |
-| *The Art of Paper-Making*, Watt; *A Text-book of Paper-making* | [PG 55757](https://www.gutenberg.org/ebooks/55757), [PG 56679](https://www.gutenberg.org/ebooks/56679) | 5.0 MB; not noted | public domain in the USA |
-| *Glass Manufacture*, Rosenhain; *Glass and Glass Manufacture* | [PG 52724](https://www.gutenberg.org/ebooks/52724), [PG 63421](https://www.gutenberg.org/ebooks/63421) | 1.0 MB; not noted | public domain in the USA |
+| *The Art of Paper-Making*, Watt; *A Text-book of Paper-making* | [PG 55757](https://www.gutenberg.org/ebooks/55757), [PG 56679](https://www.gutenberg.org/ebooks/56679) | 0.5, 0.4 MB, no pictures today (see below) | public domain in the USA |
+| *Glass Manufacture*, Rosenhain; *Glass and Glass Manufacture* | [PG 52724](https://www.gutenberg.org/ebooks/52724), [PG 63421](https://www.gutenberg.org/ebooks/63421) | 1.0, 0.5 MB, the second has no pictures today (see below) | public domain in the USA |
 | *The History of Ink* | [PG 50564](https://www.gutenberg.org/ebooks/50564) | not noted | public domain in the USA |
 | *The Art & Practice of Typography*, Gress | [PG 54476](https://www.gutenberg.org/ebooks/54476) | 25.3 MB | public domain in the USA |
-| *Concrete Construction* (two titles) | [PG 24855](https://www.gutenberg.org/ebooks/24855), [PG 62312](https://www.gutenberg.org/ebooks/62312) | 17.2, 10.5 MB | public domain in the USA |
+| *Concrete Construction* (two titles) | [PG 24855](https://www.gutenberg.org/ebooks/24855), [PG 62312](https://www.gutenberg.org/ebooks/62312) | 17.2, 0.2 MB, the second has no pictures today (see below) | public domain in the USA |
 | US Bureau of Standards Circulars 106 (lime, 1920) and 150 (1923) | [IA 106](https://archive.org/details/circularofbureau106unse), [IA 150](https://archive.org/details/circularofbureau150unse) | 1.1, 0.6 MB | rights fields empty; federal works |
 
 The Wikibooks and Wikisource archives in [Look up](#look-up-encyclopedia)
 add textbooks and public-domain texts to this shelf.
 
----
+**Four of these books arrive without their pictures today.** On
+2026-12-27 we opened the files Project Gutenberg's mirror serves for
+them and counted.
+
+| Book | Pictures in the file | Pictures on Project Gutenberg's own page for it |
+|---|---|---|
+| *The Art of Paper-Making* (55757) | 0 | 82 |
+| *A Text-book of Paper-making* (56679) | 0 | 90 |
+| *Concrete Construction for the Home and the Farm* (62312) | 0 | 146 |
+| *Glass and Glass Manufacture* (63421) | 0 | 21 |
+
+The words are all there. We measured the first at 5.0 MB and the third
+at 10.5 MB on 2026-12-17. The mirror made the four files again between
+22 and 25 December, and those two are 0.5 MB and 0.2 MB now. The older
+edition of each file is about as small. *The Use of Ropes and Tackle*
+lost its pictures the same way; see [Knots and rope](#knots-and-rope)
+for the copy we use instead. The builder copies a file as its publisher
+made it, so the card gets these four without pictures until the files
+are made again or the builder learns to fetch a book's page and
+pictures. The pictures are on each book's page, linked in the table.
+
+Five McGuffey books, the Primer and Readers 1, 3, 4 and 6, are words
+only in this form. The Primer's file marks 54 places where a picture
+belongs, the First Reader's 66 and the Sixth Reader's 8. Project
+Gutenberg keeps the pictured pages of these five only as a PDF inside a
+zip, which the builder does not open.
 
 ## Maps
 

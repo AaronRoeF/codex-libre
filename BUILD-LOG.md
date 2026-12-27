@@ -497,3 +497,32 @@ Knots and rope shelf. We fetched all six files and compared them.
   readers that ought to have pictures.
 
 A test now fails when the sketch's titles and the catalog differ.
+
+**Four more books lost their pictures, 2026-12-27.** We opened the
+small Project Gutenberg files the last entry left unchecked, and five
+more beside them.
+
+- *The Art of Paper-Making*, *A Text-book of Paper-making*, *Concrete
+  Construction for the Home and the Farm* and *Glass and Glass
+  Manufacture* have no pictures in the file. Project Gutenberg's own
+  pages for them hold 82, 90, 146 and 21.
+- Our list had the first at 5.0 MB and the third at 10.5 MB, measured
+  on 2026-12-17. The mirror made the four files again between 22 and 25
+  December. Those two are 0.5 MB and 0.2 MB now. The older edition of each file is
+  about as small, so there is no other file to point at.
+- The catalog's sizes were read from the mirror on 2026-12-25, after
+  the change. That is why the size check did not catch it.
+- The Primer and McGuffey's Readers 1, 3, 4 and 6 are words only.
+  Project Gutenberg keeps their pictured pages as a PDF inside a zip.
+- Whole and as listed: *How to Stuff Birds and Animals* (18 pictures),
+  *How to Make Electrical Machines* (40), and the text-only books
+  (the Constitution, the Bill of Rights, *The Government Class Book*,
+  *American Big Game in Its Haunts*, the Fifth Reader).
+
+[LIBRARY.md](LIBRARY.md) now says which books come without pictures.
+The lesson: a size read after a file changed proves nothing. Open the
+file and count.
+
+Open: the builder copies a file as its publisher made it. The pictured
+form of these books is a web page with a folder of pictures. Fetching
+that is a new kind of item, and nobody has decided to build it.

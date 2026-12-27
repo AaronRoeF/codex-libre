@@ -31,3 +31,6 @@
 ## [2026-12-26] — v0.3.5 — Each rope book is on the card once, from the copy that has its drawings; the sketch's titles are checked against the catalog
 - Source commit: 72f65d7
 
+## [2026-12-27] — v0.3.6 — The library page says which Project Gutenberg books arrive without their pictures today: four on the Rebuild shelf, and five McGuffey books that are words only.
+- Source commit: e369573
+
