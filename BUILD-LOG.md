@@ -476,3 +476,24 @@ Trying it on the real shelves changed two rules. Big shelves now come
 first in a section, so Medical is on the first screen of Stay alive. A
 section with one shelf opens straight to its titles, so the
 field-dressing guide is two presses from Home and no longer three.
+
+**Three rope books came twice.** The sketch's search showed it. The
+catalog listed Verrill, Jutsum, and Dana and Pearl once from the
+collection, under Survival, and once from Project Gutenberg, on the
+Knots and rope shelf. We fetched all six files and compared them.
+
+- Each pair is one Project Gutenberg book. The collection's files name
+  the same book numbers: 13510, 30983 and 56585.
+- Verrill and Jutsum match: the same text, 149 and 111 pictures in
+  both.
+- *The Use of Ropes and Tackle* does not match. Project Gutenberg's
+  file on 2026-12-26 had no pictures at all. The collection's copy has
+  58. Our list had said "58 pictures" beside a file that had none.
+- Now each book is on the card once, on the Knots and rope shelf, from
+  the collection's copy. Those three files carry checksums. The catalog
+  has 194 items.
+- Not yet checked: eleven other Project Gutenberg files in the catalog
+  are under 400 KB. Some are plain text by nature. Some are school
+  readers that ought to have pictures.
+
+A test now fails when the sketch's titles and the catalog differ.

@@ -96,6 +96,19 @@ class CatalogDataTests(unittest.TestCase):
             self.assertTrue(i.sha256 or i.unpinned.startswith("not yet pinned"), i.id)
         self.assertIn(next(iter(commits)), (CAT / "SOURCES.md").read_text())
 
+    def test_each_rope_book_is_on_the_knots_shelf_once(self):
+        # Three of the five came twice, once from the collection and once from Project Gutenberg.
+        # The collection's copies are kept: they carry checksums, and they have the drawings.
+        knots = sorted(i.id for i in load_items(CAT) if i.shelf == "Knots and rope")
+        self.assertEqual(knots, ["pg-aldridge-knots", "pg-hasluck-knotting-splicing", "shtf-knots-bends-splices-jutsum",
+                                 "shtf-knots-splices-rope-work-verrill", "shtf-use-of-ropes-and-tackle"])
+        self.assertTrue(all(i.sha256 for i in load_items(CAT) if i.id in knots and i.id.startswith("shtf-")))
+
+    def test_the_sketch_shows_the_catalogs_shelves_and_titles(self):
+        from tools.sketch_titles import SKETCH, books, in_sketch
+        self.assertEqual(in_sketch(SKETCH.read_text(encoding="utf-8")), books(CAT),
+                         "run: python3 tools/sketch_titles.py")
+
     def test_every_collection_book_requires_the_licence_page(self):
         rows = [i for i in load_items(CAT) if i.id.startswith("shtf-")]
         self.assertEqual({i.requires for i in rows if i.id != "shtf-content-licenses"}, {"shtf-content-licenses"})

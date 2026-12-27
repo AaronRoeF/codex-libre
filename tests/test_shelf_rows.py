@@ -73,6 +73,14 @@ class ShelfRowsTests(unittest.TestCase):
                          [("Knots Bends", "shtf-knots-bends", "09-Navigation--Knots_Bends.epub",
                            "stay-alive", "Navigation")])
 
+    def test_a_book_the_catalog_moves_goes_to_its_own_shelf(self):
+        rows = build(tree(blob("kindle-ready/02-Survival--Use_of_Ropes_and_Tackle.epub", 5),
+                          blob("kindle-ready/02-Survival--Camp_Lore.epub", 5)),
+                     shelves=dict(SHELVES, **{"02-Survival": ("stay-alive", "Survival")}))
+        self.assertEqual({r["file"]: (r["section"], r["shelf"]) for r in rows},
+                         {"02-Survival--Use_of_Ropes_and_Tackle.epub": ("stay-alive", "Knots and rope"),
+                          "02-Survival--Camp_Lore.epub": ("stay-alive", "Survival")})
+
     def test_a_folder_that_is_not_named_is_left_out_and_printed(self):
         payload = tree(blob("kindle-ready/01-Medical--A.epub"), blob("kindle-ready/12-Odd--B.epub"),
                        blob("elsewhere/01-Medical--C.epub"), {"path": "kindle-ready", "type": "tree"})

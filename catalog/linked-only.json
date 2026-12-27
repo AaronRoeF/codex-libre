@@ -15,6 +15,18 @@
     {
       "url": "https://download.kiwix.org/zim/wikipedia/",
       "why": "Kiwix's download listing for Wikipedia archives. Kiwix's robots file closes its download host to automated readers, so the build fetches no archive. A person gets one by hand."
+    },
+    {
+      "url": "https://www.gutenberg.org/ebooks/13510",
+      "why": "Project Gutenberg's page for Knots, Splices and Rope Work. The build takes this book from the SHTF collection's copy, which was made from this Project Gutenberg book, so it fetches nothing from here."
+    },
+    {
+      "url": "https://www.gutenberg.org/ebooks/30983",
+      "why": "Project Gutenberg's page for Knots, Bends, Splices. The build takes this book from the SHTF collection's copy, which was made from this Project Gutenberg book, so it fetches nothing from here."
+    },
+    {
+      "url": "https://www.gutenberg.org/ebooks/56585",
+      "why": "Project Gutenberg's page for The Use of Ropes and Tackle. The build takes this book from the SHTF collection's copy, which was made from this Project Gutenberg book, so it fetches nothing from here."
     }
   ]
 }

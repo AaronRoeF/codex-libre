@@ -28,3 +28,6 @@
 ## [2026-12-26] — v0.3.4 — In the sketch, big shelves come first and a section with one shelf opens straight to its titles
 - Source commit: 06fca34
 
+## [2026-12-26] — v0.3.5 — Each rope book is on the card once, from the copy that has its drawings; the sketch's titles are checked against the catalog
+- Source commit: 72f65d7
+

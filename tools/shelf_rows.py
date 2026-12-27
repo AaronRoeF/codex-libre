@@ -65,6 +65,13 @@ SHELVES: Dict[str, Tuple[str, str]] = {
     "10-Construction": ("rebuild", "Construction"),
     "11-Metalworking": ("rebuild", "Metalworking"),
 }
+# Books the collection files under one folder and this catalog puts on another shelf.
+# Keyed by the collection's file name.
+MOVED: Dict[str, Tuple[str, str]] = {
+    "02-Survival--Knots_Bends_Splices_Jutsum.epub": ("stay-alive", "Knots and rope"),
+    "02-Survival--Knots_Splices_Rope_Work_Verrill.epub": ("stay-alive", "Knots and rope"),
+    "02-Survival--Use_of_Ropes_and_Tackle.epub": ("stay-alive", "Knots and rope"),
+}
 LICENCE_SOURCE = "https://github.com/XyraSinclair/SHTF/blob/main/CONTENT-LICENSES.md"
 LICENCE_PATH = "CONTENT-LICENSES.md"
 LICENCE_FILE = "SHTF-CONTENT-LICENSES.txt"
@@ -119,7 +126,7 @@ def rows_from_tree(payload: bytes, repo: str, ref: str, prefix: str,
         if folder not in shelves:
             print("left out (folder %r is not on a shelf): %s" % (folder, path), file=sys.stderr)
             continue
-        section, shelf = shelves[folder]
+        section, shelf = MOVED.get(name, shelves[folder])
         item_id = "shtf-" + _slug(_title(name))
         if item_id in seen:
             raise ValueError("id %s would belong to both %s and %s" % (item_id, seen[item_id], name))

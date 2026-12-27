@@ -96,15 +96,22 @@ build will skip them.
 
 ## Knots and rope
 
-Checked 2026-12-23. The first three already come with the manuals above,
-in the Survival category. The last two are our additions. We looked at
-two pictures from each in grey.
+Checked 2026-12-23. The first three come with the manuals above, where
+the collection files them under Survival. The catalog takes those three
+from the collection and puts them on this shelf, so each is on the card
+once. The last two are our additions. We looked at two pictures from
+each in grey.
+
+On 2026-12-26 Project Gutenberg's own file of *The Use of Ropes and
+Tackle* had no pictures in it. The collection's copy, made from the same
+Project Gutenberg book, has all 58. That copy is the one the build
+fetches.
 
 | Title | Where | Size | Rights as stated | Pictures we saw | In 16 greys |
 |---|---|---|---|---|---|
 | *Knots, Splices and Rope Work*, Verrill, 1917 | [PG 13510](https://www.gutenberg.org/ebooks/13510) | 1.9 MB | public domain in the USA | 149 pictures. A captioned engraving for each knot | Excellent |
 | *Knots, Bends, Splices*, Jutsum | [PG 30983](https://www.gutenberg.org/ebooks/30983) | 2.3 MB | public domain in the USA | 111 pictures. Engravings, several steps to a plate, scanned on a grey page | Good |
-| *The Use of Ropes and Tackle*, Dana and Pearl | [PG 56585](https://www.gutenberg.org/ebooks/56585) | 0.1 MB | public domain in the USA | 58 pictures. Photographs of real rope on a plain ground, hitches for a pack load among them | Good |
+| *The Use of Ropes and Tackle*, Dana and Pearl | [PG 56585](https://www.gutenberg.org/ebooks/56585) | 4.3 MB | public domain in the USA | 58 pictures. Photographs of real rope on a plain ground, hitches for a pack load among them | Good |
 | *Knotting and Splicing Ropes and Cordage*, edited by Hasluck, 1907 | [PG 70874](https://www.gutenberg.org/ebooks/70874) | 2.1 MB | public domain in the USA | 203 pictures. Bold black line engravings, lettered to match the text | Excellent |
 | *Knots: A Study of Marlinespike Seamanship*, Aldridge, 1918 | [PG 78376](https://www.gutenberg.org/ebooks/78376) | 6.4 MB | public domain in the USA | 145 pictures. Line drawings that show a knot step by step | Excellent |
 
