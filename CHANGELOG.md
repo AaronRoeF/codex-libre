@@ -34,3 +34,6 @@
 ## [2026-12-27] — v0.3.6 — The library page says which Project Gutenberg books arrive without their pictures today: four on the Rebuild shelf, and five McGuffey books that are words only.
 - Source commit: e369573
 
+## [2026-12-27] — v0.4.0 — A book can be a web page with its pictures: four Rebuild books and five McGuffey books now arrive with their engravings
+- Source commit: f2736a8
+

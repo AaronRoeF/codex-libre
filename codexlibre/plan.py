@@ -85,7 +85,8 @@ def size_report(downloads: List[Download], card: Path, disk_free: int,
     over = []
     for dl in downloads:
         row = counts[dl.section]
-        row[0] += 1
+        if not dl.part_of:          # a picture is part of its book: its bytes count, the book is one item
+            row[0] += 1
         present = None if dl.dest.as_posix() in recheck else _whole(card, dl)
         if present is not None:
             size = present

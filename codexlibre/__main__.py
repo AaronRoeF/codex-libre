@@ -180,6 +180,23 @@ def _catalog_order(results: List[fetch.Result], known: List[resolve.Download]) -
     return sorted(results, key=lambda r: where.get(r.download.dest.as_posix(), len(where)))
 
 
+def _picture_skips(results: List[fetch.Result], kept: List[fetch.Result]) -> List[resolve.Skip]:
+    """One line for each book that lacks pictures, however many: how many, and the first reason."""
+    on_card = {r.download.dest for r in kept}
+    wanted: dict = {}
+    lacking: dict = {}
+    for r in results:
+        d = r.download
+        if not d.part_of:
+            continue
+        wanted[d.part_of] = wanted.get(d.part_of, 0) + 1
+        if r.status == "skipped" and d.dest not in on_card:
+            lacking.setdefault(d.part_of, []).append(r)
+    return [resolve.Skip(book, rs[0].download.title, "%d of its %d pictures are not on the card. %s"
+                         % (len(rs), wanted[book], rs[0].reason))
+            for book, rs in lacking.items()]
+
+
 def _run(args, root: Path, out, stdin, listings, today, sleep) -> int:
     downs, skips, report, region, reader, places, card, items, known, all_whole = _plan(args, root, out, listings, sleep)
     if args.to is not None and not report.fits:
@@ -203,13 +220,14 @@ def _run(args, root: Path, out, stdin, listings, today, sleep) -> int:
         results = getattr(e, "results", None) or [
             fetch.Result(d, "skipped", "The build was stopped before this file was finished.") for d in downs]
     kept = pack.kept_files(card, known, results)
-    kept_ids = {r.download.item_id for r in kept}
+    kept_ids = {r.download.item_id for r in kept if not r.download.part_of}
     recorded = _catalog_order(list(results) + kept, known)
     strays = pack.unrecorded(card, recorded)
     missing = pack.missing_parts(recorded)
     all_skips = [s for s in skips if s.item_id not in kept_ids] + \
         [resolve.Skip(r.download.item_id, r.download.title, r.reason)
-         for r in results if r.status == "skipped" and r.download.item_id not in kept_ids]
+         for r in results if r.status == "skipped" and not r.download.part_of and r.download.item_id not in kept_ids] + \
+        _picture_skips(results, kept)
     map_on_card = any(r.download.section == "maps" for r in pack._on_card(card, recorded))
     try:
         pack.write_rights(card, recorded, today, strays, {i.id: i.source for i in items})

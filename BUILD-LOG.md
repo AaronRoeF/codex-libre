@@ -526,3 +526,26 @@ file and count.
 Open: the builder copies a file as its publisher made it. The pictured
 form of these books is a web page with a folder of pictures. Fetching
 that is a new kind of item, and nobody has decided to build it.
+
+**The builder learns a book that is a page with pictures, same day.**
+"Build with pictures."
+
+- A catalog row may now list a book's page and every picture the page
+  shows, each with its size and checksum. The builder fetches them into
+  one folder: `books/<section>/<shelf>/pg55757/pg55757.html`, with the
+  pictures beside it at the paths the page already uses.
+- `tools/page_rows.py` makes such a row. It read the four pages and
+  their 339 pictures once each, a second apart: 82, 90, 146 and 21, the
+  same counts as the folders. 27 MB in all.
+- The card's list names each book once. The rights record gives it one
+  row, "and 82 pictures". If some pictures cannot be fetched the book
+  still goes on the card, the build says how many are missing in one
+  line, and a rerun fetches only those.
+- No file is rewritten. That was the reason not to make our own e-book
+  out of the page.
+- The five McGuffey books needed no new code. Project Gutenberg keeps a
+  pictured PDF of each as one file. Those rows now point at it and
+  carry checksums. We rendered one Primer page in grey and looked: the
+  engraving is clear.
+- Not tested: these pages on the reader itself. Nobody has it in hand.
+

@@ -60,6 +60,8 @@ class Item:
     kiwix_dir: str | None = None
     kiwix_name: str | None = None
     requires: str | None = None
+    pictures_base: str | None = None                       # the folder the page and its pictures sit in
+    pictures: Tuple[Tuple[str, int, str], ...] | None = None   # (path under the folder, bytes, sha256)
 
 
 @dataclass(frozen=True)
@@ -90,7 +92,11 @@ _COMMON = ("id", "title", "section", "shelf", "kind", "tier", "source", "rights"
 _BOOK = ("url", "path", "file", "bytes", "sha256", "unpinned")
 _ARCHIVE = ("kiwix_dir", "kiwix_name")
 _OPTIONAL = ("requires",)   # the id of an item this one points to, such as its licence page
-_ALLOWED = {"book": set(_COMMON) | set(_BOOK) | set(_OPTIONAL), "archive": set(_COMMON) | set(_ARCHIVE) | set(_OPTIONAL)}
+_PICTURES = ("pictures",)   # a book that is a web page: the folder it sits in and each picture it shows
+_ALLOWED = {"book": set(_COMMON) | set(_BOOK) | set(_OPTIONAL) | set(_PICTURES),
+            "archive": set(_COMMON) | set(_ARCHIVE) | set(_OPTIONAL)}
+_PICTURE_SEG = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
+PICTURE_TYPES = (".jpg", ".jpeg", ".png", ".gif")
 
 
 def allowed_url(url: str) -> bool:
@@ -213,7 +219,57 @@ def _check_item(raw: Any, fname: str, n: int) -> Item:
         raise fail("sha256 must be 64 lowercase hex characters")
     if "unpinned" in raw and (not isinstance(raw["unpinned"], str) or not raw["unpinned"].strip()):
         raise fail("unpinned must give the reason in words")
+    if "pictures" in raw:
+        fields = dict(raw)
+        fields["pictures_base"], fields["pictures"] = _check_pictures(fields.pop("pictures"), raw, fail)
+        return Item(**fields)
     return Item(**raw)
+
+
+def picture_path_ok(path: Any) -> bool:
+    """A picture's path under its book's folder: plain segments joined by '/', ending in a picture type."""
+    if not isinstance(path, str) or not path.lower().endswith(PICTURE_TYPES):
+        return False
+    return all(_PICTURE_SEG.fullmatch(seg) for seg in path.split("/"))
+
+
+def _check_pictures(pics: Any, raw: dict, fail) -> Tuple[str, Tuple[Tuple[str, int, str], ...]]:
+    """A book that is a web page with pictures. The page and every picture carry a checksum,
+    and every picture sits under the page's own folder, so the page finds them on the card."""
+    if not isinstance(pics, dict):
+        raise fail("pictures must be an object with 'base' and 'files'")
+    unknown = sorted(set(pics) - {"base", "files"})
+    if unknown:
+        raise fail("unknown field '%s' in pictures" % unknown[0])
+    base, files = pics.get("base"), pics.get("files")
+    if "url" not in raw:
+        raise fail("a book with pictures needs a url; it cannot come from a path")
+    if "sha256" not in raw:
+        raise fail("a book with pictures needs sha256 for its page")
+    if not isinstance(base, str) or not allowed_url(base):
+        raise fail("pictures base must be an https address")
+    if not base.endswith("/"):
+        raise fail("pictures base must be a folder address that ends with '/'")
+    if not raw["url"].startswith(base) or "/" in raw["url"][len(base):] or not raw["url"][len(base):]:
+        raise fail("url must be a page directly inside pictures base")
+    if not isinstance(files, list) or not files:
+        raise fail("pictures needs a list of files with at least one picture")
+    seen = {raw["file"].lower()}
+    out = []
+    for n, f in enumerate(files, 1):
+        if not isinstance(f, dict) or sorted(f) != ["bytes", "file", "sha256"]:
+            raise fail("picture %d must have exactly 'file', 'bytes' and 'sha256'" % n)
+        if not picture_path_ok(f["file"]):
+            raise fail("picture %d has a file path that is not a plain path to a picture inside the folder" % n)
+        if f["file"].lower() in seen:
+            raise fail("picture %d is listed twice or takes the page's name: %s" % (n, f["file"]))
+        seen.add(f["file"].lower())
+        if isinstance(f["bytes"], bool) or not isinstance(f["bytes"], int) or f["bytes"] <= 0:
+            raise fail("picture %d: bytes must be a whole number above 0" % n)
+        if not isinstance(f["sha256"], str) or not _SHA.fullmatch(f["sha256"]):
+            raise fail("picture %d: sha256 must be 64 lowercase hex characters" % n)
+        out.append((f["file"], f["bytes"], f["sha256"]))
+    return base, tuple(out)
 
 
 def load_items(root: Path) -> List[Item]:

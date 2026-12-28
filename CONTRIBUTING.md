@@ -40,6 +40,14 @@ adds a row to [LIBRARY.md](LIBRARY.md). Either way, include:
   from its publisher. A work is copied in only when its publisher's
   notice plainly allows it. Ask in an issue first.
 
+### A book whose pictures are not in any single file
+
+Some books have a page with a folder of pictures at their publisher and
+no e-book that carries them. The catalog can list such a book as its
+page plus each picture. A maintainer runs `tools/page_rows.py` to make
+the row; it reads the page and each picture once and records a checksum
+for every file. In your issue, give the address of the page.
+
 ## Send a device report
 
 If you own an Android e-ink reader, open an issue with the "Device

@@ -25,6 +25,8 @@ except ImportError:  # pragma: no cover  (Python 3.7)
 from codexlibre.catalog import Item, Region, allowed_url
 
 LAYOUT = {"book": "books/{section}/{shelf}/{file}", "archive": "kiwix/{file}", "map": "maps/{file}"}
+# A book that is a web page with pictures gets a folder of its own, named for its file, so the
+# page's own links to its pictures still work: books/<section>/<shelf>/<name>/<name>.html.
 
 # Both strings are the library page's own text (LIBRARY.md, Maps section), word for word.
 MAP_RIGHTS = "The map data comes from OpenStreetMap and needs attribution."
@@ -68,6 +70,7 @@ class Download:
     bytes: Optional[int] = None
     sha256: Optional[str] = None      # None means not pinned
     requires: Optional[str] = None    # the id of an item this file points to, such as its licence page
+    part_of: Optional[str] = None     # for a picture: the id of the book whose page shows it
 
 
 @dataclass(frozen=True)
@@ -253,7 +256,21 @@ def _map_fields(name: str, shelf: str, dest: PurePosixPath) -> dict:
 
 
 def _book_dest(item: Item, taken) -> PurePosixPath:
+    if item.pictures:
+        folder = _dest("book", taken, PurePosixPath(item.file).stem, section=item.section, shelf=slug(item.shelf) or "other")
+        return folder / safe_name(item.file, set())
     return _dest("book", taken, item.file, section=item.section, shelf=slug(item.shelf) or "other")
+
+
+def _pictures(item: Item, page_dest: PurePosixPath) -> List[Download]:
+    """One Download for each picture of a pictured book, beside its page, each with its own checksum."""
+    common = dict(_book_fields(item, page_dest), requires=None, part_of=item.id)
+    out = []
+    for rel, size, digest in item.pictures or ():
+        common["dest"] = page_dest.parent.joinpath(*rel.split("/"))
+        common["sha256"] = digest
+        out.append(Download(url=(item.pictures_base or "") + rel, bytes=size, **common))
+    return out
 
 
 def _book(item: Item, repo_root: Path, taken) -> Tuple[Optional[Download], Optional[Skip]]:
@@ -371,6 +388,8 @@ def resolve(items: List[Item], region: Region, repo_root: Path, sources: dict,
             d, s = _archive(item, sources, cache, listings, taken)
         if d is not None:
             downs.append(d)
+            if item.kind == "book":
+                downs.extend(_pictures(item, d.dest))
         if s is not None:
             skips.append(s)
     d2, s2 = _maps(region, repo_root, sources, cache, listings, taken)
@@ -392,6 +411,7 @@ def known_files(items: List[Item], regions: List[Region]) -> List[Download]:
         except ValueError:
             continue
         out.append(Download(url=item.url, bytes=item.bytes, **_book_fields(item, dest)))
+        out.extend(_pictures(item, dest))
     seen: Set[str] = set()
     for region in regions:
         for name in region.maps:

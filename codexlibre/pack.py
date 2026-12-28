@@ -163,12 +163,27 @@ def write_rights(card: Path, results: List[Result], built: date, strays: List[st
              "| File | Title | Source | Rights | On card as of | Size | Checksum |",
              "|---|---|---|---|---|---|---|"]
     on_card = _on_card(card, results)
+    listed: Dict[str, int] = {}      # a pictured book's id -> how many pictures the catalog lists for it
+    for r in results:
+        if r.download.part_of:
+            listed[r.download.part_of] = listed.get(r.download.part_of, 0) + 1
     for r in on_card:
         d = r.download
+        if d.part_of:
+            continue                 # a picture is counted in its book's row
         size = r.bytes or d.bytes or 0
+        name = clean_title(d.dest.as_posix())
+        pinned = bool(d.sha256)
+        if d.item_id in listed:
+            mine = [p for p in on_card if p.download.part_of == d.item_id]
+            size += sum(p.bytes or p.download.bytes or 0 for p in mine)
+            pinned = pinned and all(p.download.sha256 for p in mine)
+            want = listed[d.item_id]
+            count = "%d" % want if len(mine) == want else "%d of %d" % (len(mine), want)
+            name += " and %s %s" % (count, "picture" if want == 1 else "pictures")
         lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (
-            clean_title(d.dest.as_posix()), clean_title(d.title), clean_title(d.source), clean_title(d.rights),
-            when, human(size), "pinned" if d.sha256 else "not pinned"))
+            name, clean_title(d.title), clean_title(d.source), clean_title(d.rights),
+            when, human(size), "pinned" if pinned else "not pinned"))
     held = {r.download.item_id for r in on_card}
     wanting: Dict[str, int] = OrderedDict()
     for r in on_card:
@@ -259,7 +274,7 @@ def write_index(card: Path, results: List[Result], places: List[Place], region: 
     sections: Dict[str, Dict[str, List[dict]]] = {sid: {} for sid, _ in SECTIONS}   # section -> shelf -> items (insertion order)
     for r in on_card:
         d = r.download
-        if d.section == "maps" or d.section not in sections:
+        if d.section == "maps" or d.section not in sections or d.part_of:
             continue
         item = {"id": d.item_id, "title": d.title, "opens_in": d.opens_in, "file": d.dest.as_posix()}
         sections[d.section].setdefault(d.shelf, []).append(item)

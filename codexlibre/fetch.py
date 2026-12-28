@@ -460,7 +460,7 @@ def fetch_all(downloads: List[Download], card: Path, log, sleep=time.sleep) -> T
     strikes: Dict[str, int] = {}
     closed: Dict[str, str] = {}
     for i, d in enumerate(downloads):
-        log("(%d of %d) %s" % (i + 1, len(downloads), d.title))
+        log("(%d of %d) %s%s" % (i + 1, len(downloads), d.title, ", picture %s" % d.dest.name if d.part_of else ""))
         host = urlsplit(d.url).netloc.lower() if d.url and d.local is None else ""
         try:
             r = fetch_one(d, card, sleep=sleep, refuse=closed.get(host, ""))
