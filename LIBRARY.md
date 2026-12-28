@@ -248,7 +248,14 @@ the web. Open the `.html` file in the book's folder.
 *The Use of Ropes and Tackle* lost its pictures the same way; see
 [Knots and rope](#knots-and-rope) for the copy we use instead.
 
-**McGuffey's readers.** The Primer and Readers 1, 3, 4 and 6 are words
+**McGuffey's readers.** Why a book whose first lessons read "Nat hat
+fan can" is in a field library: these are the graded school books that
+American schools used to teach reading from the 1830s on. They are here
+so that people with children and no school can still teach them to
+read. The Primer starts from the alphabet, and each reader is harder
+than the last. Seven books, about 50 MB.
+
+The Primer and Readers 1, 3, 4 and 6 are words
 only as e-books, with a mark where each picture belongs. Project
 Gutenberg also keeps a PDF of each with the engravings in place, and
 that is the file the card gets: 80, 107, 219, 267 and 483 pages. We

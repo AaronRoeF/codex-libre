@@ -37,3 +37,6 @@
 ## [2026-12-27] — v0.4.0 — A book can be a web page with its pictures: four Rebuild books and five McGuffey books now arrive with their engravings
 - Source commit: f2736a8
 
+## [2026-12-27] — v0.4.1 — The McGuffey readers stay on the Rebuild shelf, and the library page now says why: they teach children to read where there is no school
+- Source commit: f7858d9
+
